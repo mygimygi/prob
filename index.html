@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
 <title>미래 사회 탐험대</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,8 +14,8 @@
    PICTURE: 직접 그린 SVG 장면 + 사람·아기·해·달 아이콘으로 만든 그림 그래프.
    COLOUR and TYPE: 주제별 한 가지 색(산호·바다·남색)과 노란 강조, Jua 제목 + Noto Sans KR 본문 18px.
    LAYOUT: 주제 표지 → 한눈에 보기 → 기사 3편(그림·요약·본문·숫자 그림·생각해 봐요) → 미래 → 과학 → 낱말 → 퀴즈 → 출처. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14161c);--ink:light-dark(#1c2230,#eef0f5);--soft:light-dark(#545d70,#aeb6c6);--line:light-dark(#e3e6ee,#2d313c);--card:light-dark(#f5f7fb,#1c1f28);--paper:light-dark(#ffffff,#1e222c);--yel:#ffc83d;--a:light-dark(#d98a00,#ffc83d);--tint:light-dark(#fff3cc,#2a2412);--sky:light-dark(#cdeeff,#1a2a40)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#14161c);--ink:light-dark(#1c2230,#eef0f5);--soft:light-dark(#545d70,#aeb6c6);--line:light-dark(#e3e6ee,#2d313c);--card:light-dark(#f5f7fb,#1c1f28);--paper:light-dark(#ffffff,#1e222c);--yel:#ffc83d;--a:light-dark(#d98a00,#ffc83d);--tint:light-dark(#fff3cc,#2a2412);--sky:light-dark(#cdeeff,#1a2a40)}
+:root,:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
 h1,h2,h3,.jua{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.2;text-wrap:balance;margin:0}
