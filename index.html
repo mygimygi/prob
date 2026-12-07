@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>미래 사회 탐험대</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 다정한 어린이 과학 잡지. 짧은 문장, 해요체, 숫자는 그림으로 바꿔 보여 준다.
+   IDEA: 미래로 떠나는 탐험 그림책. 주제마다 한 장의 큰 그림(시소, 뜨거운 지구, 가짜 얼굴)이 문제를 말해 준다.
+   PICTURE: 직접 그린 SVG 장면 + 사람·아기·해·달 아이콘으로 만든 그림 그래프.
+   COLOUR and TYPE: 주제별 한 가지 색(산호·바다·남색)과 노란 강조, Jua 제목 + Noto Sans KR 본문 18px.
+   LAYOUT: 주제 표지 → 한눈에 보기 → 기사 3편(그림·요약·본문·숫자 그림·생각해 봐요) → 미래 → 과학 → 낱말 → 퀴즈 → 출처. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14161c);--ink:light-dark(#1c2230,#eef0f5);--soft:light-dark(#545d70,#aeb6c6);--line:light-dark(#e3e6ee,#2d313c);--card:light-dark(#f5f7fb,#1c1f28);--paper:light-dark(#ffffff,#1e222c);--yel:#ffc83d;--a:light-dark(#d98a00,#ffc83d);--tint:light-dark(#fff3cc,#2a2412);--sky:light-dark(#cdeeff,#1a2a40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,.jua{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.2;text-wrap:balance;margin:0}
+a{color:var(--a)}button{font:inherit;cursor:pointer}
+.band{padding:clamp(28px,4.5vw,64px) max(5vw,16px)}.wrap{max-width:1160px;margin:0 auto}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- 공용 아이콘 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-p" viewBox="0 0 24 34"><circle cx="12" cy="7" r="6.5" fill="currentColor"/><path d="M2.5 33v-9a9.5 9.5 0 0 1 19 0v9z" fill="currentColor"/></symbol>
+ <symbol id="i-e" viewBox="0 0 30 34"><circle cx="11" cy="7" r="6.5" fill="currentColor"/><path d="M1.5 33v-9a9.5 9.5 0 0 1 19 0v9z" fill="currentColor"/><path d="M26 15v18M26 15q0-4-4-3" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="i-b" viewBox="0 0 28 30"><circle cx="14" cy="10" r="8" fill="currentColor"/><path d="M3 29c0-8 5-11 11-11s11 3 11 11z" fill="currentColor"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.2" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M15.5 2.5a9.5 9.5 0 1 0 6 16.2A8.2 8.2 0 0 1 15.5 2.5z" fill="currentColor"/></symbol>
+ <symbol id="i-sq" viewBox="0 0 10 10"><rect x=".6" y=".6" width="8.8" height="8.8" rx="2" fill="currentColor"/></symbol>
+</svg>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:8px 14px;padding:8px max(5vw,16px);flex-wrap:wrap;max-width:none}
+.logo{font-family:Jua;font-size:23px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+.logo svg{width:34px;height:34px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;text-decoration:none;color:var(--ink);font-weight:700;font-size:16px;border:2px solid var(--line)}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:600px){.top{position:static}.tabs a{padding:0 11px;font-size:15px}}
+</style>
+<header class="top"><div class="wrap">
+ <a class="logo" href="#home"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#ffc83d"/><rect x="7" y="15" width="17" height="7" rx="3.5" transform="rotate(-25 15 18)" fill="#1c2230"/><circle cx="25" cy="10" r="3" fill="#fff"/></svg>미래 사회 탐험대</a>
+ <nav class="tabs" aria-label="주제">
+  <a href="#home">처음</a><a href="#birth">저출산</a><a href="#environment">환경오염</a><a href="#ai-crime">AI 범죄</a>
+ </nav>
+</div></header>
+
+<!-- ===================== 처음 화면 ===================== -->
+<style>
+.home-hero{background:var(--tint)}
+.hh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hh h1{font-size:clamp(36px,5.4vw,58px);margin:6px 0 14px}
+.hh p{font-size:19px;margin:0 0 10px;max-width:34em}
+.hh .note{font-size:15px;color:var(--soft)}
+.scene{width:100%;height:auto;display:block}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
+.tcard{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);transition:transform .2s}
+.tcard:hover{transform:translateY(-4px)}
+.tcard .pic{background:var(--t);padding:14px}
+.tcard .txt{padding:16px 20px 20px}
+.tcard h2{font-size:30px;color:var(--c)}
+.tcard p{margin:6px 0 12px;font-size:17px}
+.tcard .go{font-weight:700;color:var(--c)}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.how div{background:var(--card);border-radius:18px;padding:16px 18px;font-size:16px}
+.how b{display:block;font-family:Jua;font-weight:400;font-size:22px;margin-bottom:4px}
+.sec-t{font-size:clamp(28px,3.4vw,38px);margin-bottom:16px}
+@media(max-width:860px){.hh{grid-template-columns:1fr}.pick{grid-template-columns:1fr}.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.how{grid-template-columns:1fr}}
+</style>
+<main>
+<section data-view="home">
+ <div class="band home-hero"><div class="wrap hh">
+  <div>
+   <p class="jua" style="font-size:22px;color:var(--a);margin:0">6학년 과학 · 미래 사회 문제 탐구</p>
+   <h1>미래에는 어떤 문제가 생길까요?</h1>
+   <p>지금 우리 주변에서 일어나는 일을 살펴보면, 앞으로 어떤 문제가 생길지 짐작해 볼 수 있어요.</p>
+   <p>세 가지 주제 가운데 하나를 골라 탐험을 떠나 볼까요?</p>
+   <p class="note">기사는 실제 뉴스와 정부·연구 기관 자료를 바탕으로 쉽게 다시 썼어요. 그림은 이해를 돕기 위해 새로 그렸어요.</p>
+  </div>
+  <svg class="scene" viewBox="0 0 560 380" role="img" aria-label="언덕 위 어린이가 망원경으로 아기, 뜨거운 지구, 로봇이 든 미래의 거품을 바라보는 그림">
+   <rect width="560" height="380" rx="30" style="fill:var(--sky)"/>
+   <g style="fill:light-dark(#a9d3f0,#2b4566)"><rect x="300" y="200" width="40" height="110" rx="6"/><rect x="346" y="160" width="34" height="150" rx="6"/><rect x="386" y="215" width="46" height="95" rx="6"/><rect x="438" y="180" width="30" height="130" rx="6"/><rect x="474" y="230" width="44" height="80" rx="6"/><circle cx="363" cy="150" r="9"/></g>
+   <path d="M0 300 Q140 220 300 290 T560 300 V380 H0Z" fill="#79c46e"/><path d="M0 330 Q200 290 560 335 V380 H0Z" fill="#5fae58"/>
+   <g stroke="#ffc83d" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" fill="none"><path d="M196 196 Q250 120 300 104"/><path d="M196 196 Q300 170 386 176"/><path d="M196 196 Q300 250 330 262"/></g>
+   <!-- 어린이 -->
+   <ellipse cx="150" cy="296" rx="52" ry="9" fill="#000" opacity=".12"/>
+   <rect x="128" y="226" width="44" height="58" rx="18" fill="#ff6f5b"/><rect x="132" y="276" width="14" height="22" rx="6" fill="#3b4a7a"/><rect x="154" y="276" width="14" height="22" rx="6" fill="#3b4a7a"/>
+   <circle cx="150" cy="204" r="24" fill="#ffd7b8"/><path d="M126 200 a24 24 0 0 1 48 -4 q-14 -4 -26 6 q-10 -8 -22 -2z" fill="#3a2a22"/><circle cx="158" cy="206" r="3" fill="#1c2230"/>
+   <g transform="rotate(-32 168 206)"><rect x="160" y="196" width="62" height="20" rx="8" fill="#3b3f9f"/><rect x="214" y="192" width="14" height="28" rx="5" fill="#ffc83d"/></g>
+   <rect x="160" y="232" width="34" height="12" rx="6" fill="#ff6f5b" transform="rotate(-30 160 238)"/>
+   <!-- 거품: 아기 -->
+   <circle cx="320" cy="96" r="54" fill="#fff" opacity=".9"/><circle cx="320" cy="96" r="54" fill="none" stroke="#ff6f5b" stroke-width="4"/>
+   <ellipse cx="320" cy="122" rx="28" ry="18" fill="#ffe1d8"/><circle cx="320" cy="90" r="22" fill="#ffd7b8"/><circle cx="312" cy="90" r="2.6" fill="#1c2230"/><circle cx="328" cy="90" r="2.6" fill="#1c2230"/><path d="M314 99 q6 5 12 0" stroke="#1c2230" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="306" cy="97" r="4" fill="#ff9c8a" opacity=".7"/><circle cx="334" cy="97" r="4" fill="#ff9c8a" opacity=".7"/><path d="M320 68 q6 -8 0 -12" stroke="#3a2a22" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <!-- 거품: 지구 -->
+   <circle cx="440" cy="168" r="54" fill="#fff" opacity=".9"/><circle cx="440" cy="168" r="54" fill="none" stroke="#1b8fd6" stroke-width="4"/>
+   <circle cx="436" cy="172" r="32" fill="#2f8fe0"/><path d="M418 160 q10 -14 22 -6 q8 8 -2 14 q-12 4 -20 -8z M440 186 q10 -8 18 0 q-4 10 -18 8z" fill="#5cc46b"/>
+   <rect x="463" y="128" width="12" height="44" rx="6" fill="#fff" stroke="#e2543e" stroke-width="3"/><circle cx="469" cy="176" r="10" fill="#e2543e"/><rect x="466" y="140" width="6" height="34" fill="#e2543e"/>
+   <!-- 거품: 로봇 -->
+   <circle cx="346" cy="268" r="54" fill="#fff" opacity=".9"/><circle cx="346" cy="268" r="54" fill="none" stroke="#4b45d1" stroke-width="4"/>
+   <rect x="318" y="246" width="56" height="44" rx="12" fill="#4b45d1"/><circle cx="334" cy="266" r="7" fill="#fff"/><circle cx="358" cy="266" r="7" fill="#fff"/><circle cx="334" cy="266" r="3" fill="#ffc83d"/><circle cx="358" cy="266" r="3" fill="#ffc83d"/><rect x="336" y="279" width="20" height="4" rx="2" fill="#fff"/><path d="M346 246v-12" stroke="#4b45d1" stroke-width="3"/><circle cx="346" cy="230" r="5" fill="#ffc83d"/>
+  </svg>
+ </div></div>
+
+ <div class="band"><div class="wrap">
+  <h2 class="sec-t">탐험할 주제를 골라요</h2>
+  <div class="pick">
+   <a class="tcard" href="#birth" style="--c:light-dark(#d4472f,#ff8a75);--t:light-dark(#ffe6df,#2e1d1a)">
+    <div class="pic"><svg class="scene" viewBox="0 0 320 170" aria-hidden="true"><use href="#seesaw"/></svg></div>
+    <div class="txt"><h2>저출산</h2><p>태어나는 아기가 줄어들면 우리 사회는 어떻게 달라질까요?</p><span class="go">기사 3편 · 미래 이야기 →</span></div>
+   </a>
+   <a class="tcard" href="#environment" style="--c:light-dark(#1170b8,#5cb4f0);--t:light-dark(#dcf0ff,#14263a)">
+    <div class="pic"><svg class="scene" viewBox="0 0 320 170" aria-hidden="true"><use href="#hotearth"/></svg></div>
+    <div class="txt"><h2>환경오염</h2><p>더 뜨거워지는 지구, 늘어나는 플라스틱. 미래에는 어떤 일이 생길까요?</p><span class="go">기사 3편 · 미래 이야기 →</span></div>
+   </a>
+   <a class="tcard" href="#ai-crime" style="--c:light-dark(#4b45d1,#a29dff);--t:light-dark(#e7e6ff,#1f1d3d)">
+    <div class="pic"><svg class="scene" viewBox="0 0 320 170" aria-hidden="true"><use href="#fakeface"/></svg></div>
+    <div class="txt"><h2>AI 기술 범죄 악용</h2><p>인공지능이 범죄에 쓰이면 진짜와 가짜를 어떻게 구별할 수 있을까요?</p><span class="go">기사 3편 · 미래 이야기 →</span></div>
+   </a>
+  </div>
+ </div></div>
+
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <h2 class="sec-t">이렇게 탐험해요</h2>
+  <div class="how">
+   <div><b>① 그림 보기</b>주제 첫 화면의 큰 그림을 보고, 무슨 문제인지 짐작해 봐요.</div>
+   <div><b>② 기사 읽기</b>지금 일어나는 일을 다룬 기사 3편을 읽어요. 숫자는 그림으로 보여 줘요.</div>
+   <div><b>③ 미래 상상하기</b>전문가들의 예측을 보고, 미래에 생길 문제를 정리해요.</div>
+   <div><b>④ 해결 방법 토의</b>과학이 문제를 푸는 데 어떻게 도울 수 있을지 이야기해요.</div>
+  </div>
+ </div></div>
+</section>
+
+<!-- 주제 그림 (재사용) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="seesaw" viewBox="0 0 320 170">
+  <rect width="320" height="170" rx="20" style="fill:var(--paper)"/>
+  <path d="M0 150h320" stroke="#c9b9a8" stroke-width="3"/>
+  <path d="M160 112 L140 150 H180Z" fill="#e2543e"/>
+  <g transform="rotate(13 160 112)">
+   <rect x="30" y="106" width="260" height="11" rx="5.5" fill="#9a6644"/>
+   <use href="#i-p" x="46" y="72" width="24" height="34" style="color:#ffb23e"/>
+   <use href="#i-e" x="196" y="72" width="30" height="34" style="color:#8d97ad"/>
+   <use href="#i-e" x="226" y="72" width="30" height="34" style="color:#a3acbf"/>
+   <use href="#i-e" x="256" y="72" width="30" height="34" style="color:#7c869c"/>
+  </g>
+  <text x="64" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#d4472f">어린이</text>
+  <text x="250" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#5d6680">노인</text>
+ </symbol>
+ <symbol id="hotearth" viewBox="0 0 320 170">
+  <rect width="320" height="170" rx="20" style="fill:var(--paper)"/>
+  <circle cx="262" cy="42" r="24" fill="#ffb020"/><g stroke="#ffb020" stroke-width="4" stroke-linecap="round"><path d="M262 6v8M262 70v8M226 42h8M290 42h8M237 17l6 6M281 61l6 6M237 67l6-6M281 23l6-6"/></g>
+  <circle cx="140" cy="88" r="52" fill="#2f8fe0"/><path d="M104 70 q20 -26 44 -10 q14 14 -4 26 q-24 8 -40 -16z M140 118 q20 -14 34 0 q-8 18 -34 14z M100 104 q8 -6 14 2 q-6 8 -14 -2z" fill="#5cc46b"/>
+  <path d="M124 92 q4 8 0 14" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+  <rect x="196" y="40" width="16" height="70" rx="8" fill="#fff" stroke="#e2543e" stroke-width="3"/><rect x="200" y="52" width="8" height="58" fill="#e2543e"/><circle cx="204" cy="114" r="13" fill="#e2543e"/>
+  <path d="M0 146 q20 -10 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V170 H0Z" fill="#7fc8f8"/>
+  <g transform="rotate(-70 52 146)"><path d="M46 132h10v5l3 4v20a3 3 0 0 1-3 3H46a3 3 0 0 1-3-3v-20l3-4z" fill="#e8f6ff" stroke="#5aa9dd" stroke-width="2"/></g>
+  <g transform="rotate(60 272 150)"><path d="M266 136h10v5l3 4v20a3 3 0 0 1-3 3h-10a3 3 0 0 1-3-3v-20l3-4z" fill="#e8f6ff" stroke="#5aa9dd" stroke-width="2"/></g>
+ </symbol>
+ <symbol id="fakeface" viewBox="0 0 320 170">
+  <rect width="320" height="170" rx="20" style="fill:var(--paper)"/>
+  <rect x="42" y="18" width="88" height="140" rx="14" fill="#2b2f45"/><rect x="48" y="30" width="76" height="112" rx="6" fill="#dfe8ff"/>
+  <circle cx="86" cy="76" r="20" fill="#ffd7b8"/><path d="M66 72 a20 20 0 0 1 40 -2 q-20 -8 -40 2z" fill="#3a2a22"/><path d="M58 128 q28 -34 56 0z" fill="#4b45d1"/><circle cx="79" cy="77" r="2.4" fill="#1c2230"/><circle cx="93" cy="77" r="2.4" fill="#1c2230"/>
+  <text x="86" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">진짜</text>
+  <rect x="190" y="18" width="88" height="140" rx="14" fill="#2b2f45"/><rect x="196" y="30" width="76" height="112" rx="6" fill="#dfe8ff"/>
+  <circle cx="234" cy="76" r="20" fill="#ffd7b8"/><path d="M214 72 a20 20 0 0 1 40 -2 q-20 -8 -40 2z" fill="#3a2a22"/><path d="M206 128 q28 -34 56 0z" fill="#4b45d1"/><circle cx="227" cy="77" r="2.4" fill="#1c2230"/><circle cx="241" cy="77" r="2.4" fill="#1c2230"/>
+  <g fill="#ff3d7f" opacity=".85"><rect x="214" y="62" width="16" height="6"/><rect x="240" y="86" width="20" height="5"/><rect x="200" y="104" width="14" height="5"/></g>
+  <text x="234" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#ffc83d">가짜?</text>
+  <circle cx="160" cy="84" r="20" fill="none" stroke="#ffc83d" stroke-width="6"/><path d="M174 98l16 16" stroke="#ffc83d" stroke-width="8" stroke-linecap="round"/>
+ </symbol>
+</svg>
+
+<!-- ===================== 주제 공통 모양 ===================== -->
+<style>
+[data-view=birth]{--a:light-dark(#d4472f,#ff8a75);--tint:light-dark(#ffe6df,#2e1d1a)}
+[data-view=environment]{--a:light-dark(#1170b8,#5cb4f0);--tint:light-dark(#dcf0ff,#14263a)}
+[data-view=ai-crime]{--a:light-dark(#4b45d1,#a29dff);--tint:light-dark(#e7e6ff,#1f1d3d)}
+.thero{background:var(--tint)}
+.th{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,52px);align-items:center}
+.th .num{font-family:Jua;font-size:22px;color:var(--a)}
+.th h1{font-size:clamp(40px,6vw,62px);color:var(--a);margin:2px 0 10px}
+.th .q{font-family:Jua;font-size:clamp(23px,2.6vw,30px);margin:0 0 18px}
+.glance{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.glance li{background:var(--paper);border-radius:16px;padding:10px 16px 10px 52px;position:relative;font-size:17px;line-height:1.55}
+.glance li::before{content:attr(data-n);position:absolute;left:12px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--a);color:var(--bg);font-family:Jua;font-size:18px;display:grid;place-items:center;line-height:1}
+.jump{position:sticky;top:61px;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.jump .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px);max-width:none}
+.jump button{flex:none;min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:15px}
+.jump button:hover{border-color:var(--a);color:var(--a)}
+@media(max-width:900px){.jump{position:static}}
+@media(max-width:820px){.th{grid-template-columns:1fr}.th .art{order:-1}}
+/* 기사 */
+.part{font-size:clamp(28px,3.4vw,40px);margin:0 0 6px}
+.part-sub{color:var(--soft);margin:0 0 24px}
+.art{border:2px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,36px);margin-bottom:28px;background:var(--bg);scroll-margin-top:130px}
+.ah{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center;margin-bottom:18px}
+.tag{display:inline-block;background:var(--a);color:var(--bg);font-weight:700;font-size:14px;border-radius:99px;padding:2px 12px;margin-bottom:8px}
+.ah h3{font-size:clamp(27px,3vw,36px);margin-bottom:8px}
+.date{font-size:14px;color:var(--soft)}
+.ah .pic{background:var(--tint);border-radius:22px;padding:10px}
+.sum{background:var(--tint);border-radius:18px;padding:14px 20px;margin:0 0 20px;font-size:19px;font-weight:500}
+.sum b{color:var(--a)}
+.art p{margin:0 0 14px;max-width:46em}
+.art p strong{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--yel) 55%,transparent) 60%);font-weight:700}
+.fig{background:var(--card);border-radius:20px;padding:18px 20px;margin:20px 0}
+.fig h4{font-family:Jua;font-weight:400;font-size:22px;margin:0 0 4px}
+.fig .unit{font-size:14px;color:var(--soft);margin:0 0 14px}
+.fig .src{font-size:13px;color:var(--soft);margin:12px 0 0}
+.think{display:flex;gap:14px;align-items:flex-start;border:2px dashed var(--a);border-radius:18px;padding:14px 18px;margin-top:18px}
+.think svg{flex:none;width:40px;height:40px}
+.think b{font-family:Jua;font-weight:400;font-size:20px;color:var(--a);display:block}
+.basis{font-size:13px;color:var(--soft);margin-top:14px}
+@media(max-width:760px){.ah{grid-template-columns:1fr}.ah .pic{order:-1}}
+/* 그림 그래프 */
+.prow{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.prow:last-child{border-bottom:0}
+.prow .l{font-weight:700;font-size:16px;line-height:1.35}.prow .l small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.picto{display:flex;flex-wrap:wrap;gap:3px 2px;align-items:flex-end}
+.picto svg{width:20px;height:26px}.picto.sm svg{width:16px;height:21px}
+.picto .v{font-family:Jua;font-size:22px;margin-left:8px;align-self:center}
+.cols{display:flex;align-items:flex-end;gap:clamp(3px,1vw,10px);height:220px;padding-top:24px;border-bottom:2px solid var(--soft)}
+.cols div{flex:1;position:relative;height:var(--h);background:var(--a);border-radius:8px 8px 0 0}
+.cols div.p{background:color-mix(in srgb,var(--a) 38%,var(--card));outline:2px dashed var(--a);outline-offset:-2px}
+.cols div span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:13px;font-weight:700;white-space:nowrap;margin-bottom:2px}
+.xl{display:flex;gap:clamp(3px,1vw,10px);font-size:13px;color:var(--soft);margin-top:4px}.xl span{flex:1;text-align:center;white-space:nowrap}
+@media(max-width:520px){.cols div span{font-size:10.5px}.cols .hide-s span{display:none}.xl{font-size:11px}}
+.hb{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center;margin:8px 0}
+.hb .l{font-weight:700;font-size:16px}
+.hb .t{display:flex;align-items:center;gap:8px}
+.hb .t i{display:block;height:28px;border-radius:0 10px 10px 0;background:var(--a);width:var(--w)}
+.hb .t i.g{background:color-mix(in srgb,var(--a) 35%,var(--card))}
+.hb .t b{font-family:Jua;font-weight:400;font-size:21px;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:0 0 10px}
+.key span{display:inline-flex;align-items:center;gap:6px}.key i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.grid100{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:340px}
+.grid100 svg{width:100%;height:auto;aspect-ratio:1}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:600px){.two{grid-template-columns:1fr}.prow{grid-template-columns:1fr;gap:4px}}
+/* 미래, 과학, 낱말, 퀴즈 */
+.future{background:var(--tint)}
+.future .art{background:var(--paper);border-color:transparent}
+.probs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.probs div{background:var(--card);border-radius:18px;padding:16px 18px}
+.probs b{font-family:Jua;font-weight:400;font-size:22px;color:var(--a);display:block;margin-bottom:4px}
+.probs p{font-size:17px;margin:0}
+.hope{border-left:6px solid var(--yel);padding:4px 0 4px 18px;margin:20px 0 0}
+.sci{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:10px 0 18px}
+.sci div{background:var(--card);border-radius:20px;padding:18px}
+.sci svg{width:56px;height:56px;display:block;margin-bottom:8px}
+.sci b{font-family:Jua;font-weight:400;font-size:22px;display:block;margin-bottom:2px}
+.sci p{font-size:16px;margin:0}
+.talk{background:var(--ink);color:var(--bg);border-radius:20px;padding:18px 22px}
+.talk b{font-family:Jua;font-weight:400;font-size:22px;color:var(--yel)}
+.talk ol{margin:6px 0 0;padding-left:1.3em}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.words div{background:var(--card);border-radius:16px;padding:14px 16px;font-size:16px;line-height:1.6}
+.words b{font-family:Jua;font-weight:400;font-size:22px;color:var(--a);display:block}
+.quiz{display:grid;gap:14px}
+.qz{background:var(--card);border-radius:20px;padding:16px 20px}
+.qz p{margin:0 0 10px;font-weight:700}
+.qz .btns{display:flex;gap:10px}
+.qz button{width:64px;height:56px;border-radius:16px;border:3px solid var(--line);background:var(--bg);color:var(--ink);font-family:Jua;font-size:30px;line-height:1}
+.qz button[aria-pressed=true].ok{background:#2fa35a;border-color:#2fa35a;color:#fff}
+.qz button[aria-pressed=true].no{background:#e2543e;border-color:#e2543e;color:#fff}
+.qz .fb{margin:10px 0 0;font-weight:400;min-height:1.6em}
+.score{font-family:Jua;font-size:22px;color:var(--a)}
+details.refs{border-top:2px solid var(--line);padding-top:12px}
+details.refs summary{cursor:pointer;font-family:Jua;font-size:24px;min-height:44px;display:flex;align-items:center}
+.refs h4{margin:16px 0 4px;font-size:16px}
+.refs ol{font-size:14px;line-height:1.6;color:var(--soft);padding-left:1.4em;margin:0}
+.refs a{overflow-wrap:anywhere}
+@media(max-width:760px){.probs{grid-template-columns:1fr}.sci{grid-template-columns:1fr}}
+</style>
+
+<!-- 생각 아이콘 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-think" viewBox="0 0 40 40"><circle cx="20" cy="18" r="15" style="fill:var(--yel)"/><path d="M15 15a5 5 0 1 1 7 4.6c-1.4.6-2 1.4-2 3" stroke="#1c2230" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="20" cy="27" r="2" fill="#1c2230"/><circle cx="8" cy="35" r="3" style="fill:var(--yel)"/></symbol></svg>
+
+<!-- ===================== ① 저출산 ===================== -->
+<section data-view="birth" hidden>
+ <div class="band thero"><div class="wrap th">
+  <div>
+   <div class="num">미래 사회 문제 탐구 ①</div>
+   <h1>저출산</h1>
+   <p class="q">태어나는 아기가 줄어들면 우리 사회는 어떻게 달라질까요?</p>
+   <ul class="glance">
+    <li data-n="1">아기가 2년 연속 조금 늘었지만, 아직 세계에서 가장 적게 태어나요.</li>
+    <li data-n="2">올해 초등학교 1학년이 처음으로 30만 명보다 적어졌어요.</li>
+    <li data-n="3">우리나라 사람 5명 가운데 1명은 65세 이상 노인이에요.</li>
+   </ul>
+  </div>
+  <div class="art-pic"><svg class="scene" viewBox="0 0 320 170" role="img" aria-label="시소 한쪽에는 어린이 한 명, 다른 쪽에는 노인 세 명이 앉아 노인 쪽으로 기운 그림"><use href="#seesaw"/></svg>
+   <p style="font-size:15px;color:var(--soft);margin:8px 0 0;text-align:center">어린이는 줄고 노인은 늘어나, 시소가 한쪽으로 기울고 있어요.</p></div>
+ </div></div>
+ <nav class="jump" aria-label="이 화면 바로 가기"><div class="wrap">
+  <button data-jump="b-a1">기사 1 · 아기 수</button><button data-jump="b-a2">기사 2 · 1학년</button><button data-jump="b-a3">기사 3 · 노인</button><button data-jump="b-fut">미래 이야기</button><button data-jump="b-sci">과학으로 해결하기</button><button data-jump="b-word">낱말 풀이</button><button data-jump="b-quiz">OX 퀴즈</button>
+ </div></nav>
+
+ <div class="band"><div class="wrap">
+  <h2 class="part">지금 어떤 일이 일어나고 있을까요?</h2>
+  <p class="part-sub">최근 뉴스와 나라의 공식 통계를 쉽게 정리한 기사 3편이에요.</p>
+
+  <article class="art" id="b-a1">
+   <div class="ah">
+    <div><span class="tag">기사 1 · 아기 수</span><h3>아기가 조금 늘었지만, 아직 세계에서 가장 적게 태어나요</h3><div class="date">2026년 8월 26일 발표 자료</div></div>
+    <div class="pic"><svg class="scene" viewBox="0 0 320 180" role="img" aria-label="별이 뜬 밤, 요람에서 잠든 아기 그림">
+     <rect width="320" height="180" rx="18" style="fill:light-dark(#fff7f3,#241a18)"/>
+     <g fill="#ffc83d"><circle cx="40" cy="34" r="4"/><circle cx="276" cy="28" r="5"/><circle cx="240" cy="60" r="3"/><circle cx="80" cy="70" r="3"/></g>
+     <path d="M262 40 a18 18 0 1 0 14 30 a14 14 0 0 1 -14 -30z" fill="#ffc83d"/>
+     <path d="M80 150 q80 40 160 0" stroke="#c98b5e" stroke-width="8" fill="none" stroke-linecap="round"/>
+     <path d="M70 92 h180 a10 10 0 0 1 -10 10 v20 a40 30 0 0 1 -40 28 h-80 a40 30 0 0 1 -40 -28 v-20 a10 10 0 0 1 -10 -10z" fill="#ff8a75"/>
+     <circle cx="140" cy="88" r="22" fill="#ffd7b8"/><path d="M130 88 q4 3 8 0 M144 88 q4 3 8 0" stroke="#1c2230" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="128" cy="96" r="4" fill="#ff9c8a" opacity=".7"/><circle cx="154" cy="96" r="4" fill="#ff9c8a" opacity=".7"/>
+     
+     <text x="196" y="80" font-size="18" font-family="Jua" fill="#d4472f">쿨쿨</text>
+    </svg></div>
+   </div>
+   <p class="sum">2025년에 태어난 아기는 <b>약 25만 4천 명</b>이에요. 2년 연속 늘었지만, 여전히 OECD 나라들 가운데 <b>가장 적게</b> 태어나요.</p>
+   <p>2025년 한 해 동안 우리나라에서 태어난 아기는 약 25만 4천 명이에요. 2024년보다 1만 6천 명쯤 늘어났어요. 아기 수는 2016년부터 8년 동안 계속 줄어들다가, 2024년부터 다시 늘기 시작했어요. 늘어난 폭은 15년 만에 가장 컸어요.</p>
+   <p>왜 늘었을까요? 연구 기관은 <strong>결혼하는 사람이 다시 많아진 것</strong>과 관련이 깊다고 보았어요. 실제로 결혼 건수는 2024년에 14.8%, 2025년에 8.1% 늘었어요.</p>
+   <p>하지만 아직 안심하기는 일러요. <strong>합계출산율</strong>은 여성 한 명이 평생 낳을 것으로 예상되는 아기 수의 평균이에요. 2025년 우리나라의 합계출산율은 0.80명이었어요. 인구가 줄지 않으려면 이 숫자가 약 2.1명은 되어야 해요. OECD 38개 나라의 평균은 1.40명(2024년)이었고, 1명보다 낮은 나라는 우리나라 하나뿐이었어요.</p>
+   <div class="fig">
+    <h4>여성 10명이 평생 낳는 아기 수로 바꿔 보면?</h4>
+    <p class="unit">아기 그림 1개 = 아기 1명 · 합계출산율에 10을 곱해 반올림했어요</p>
+    <div class="prow"><div class="l">우리나라<small>2025년 · 0.80명</small></div><div class="picto" data-p="i-b,8,a"></div></div>
+    <div class="prow"><div class="l">OECD 평균<small>2024년 · 1.40명</small></div><div class="picto" data-p="i-b,14,g"></div></div>
+    <div class="prow"><div class="l">인구가 줄지 않으려면<small>약 2.1명</small></div><div class="picto" data-p="i-b,21,y"></div></div>
+    <p class="src">자료: 국가데이터처 「2025년 출생 통계」, 언론 보도</p>
+   </div>
+   <div class="fig">
+    <h4>해마다 태어난 아기 수</h4>
+    <p class="unit">단위: 만 명 · 2015년부터 2025년까지</p>
+    <div class="cols" role="img" aria-label="태어난 아기 수: 2015년 43.8만 명에서 2023년 23.0만 명까지 줄었다가 2025년 25.4만 명으로 늘었어요.">
+     <div style="--h:87.6%"><span>43.8</span></div><div class="hide-s" style="--h:81.2%"><span>40.6</span></div><div class="hide-s" style="--h:71.6%"><span>35.8</span></div><div class="hide-s" style="--h:65.4%"><span>32.7</span></div><div class="hide-s" style="--h:60.6%"><span>30.3</span></div><div class="hide-s" style="--h:54.4%"><span>27.2</span></div><div class="hide-s" style="--h:52.2%"><span>26.1</span></div><div class="hide-s" style="--h:49.8%"><span>24.9</span></div><div style="--h:46%"><span>23.0</span></div><div class="hide-s" style="--h:47.6%"><span>23.8</span></div><div style="--h:50.8%"><span>25.4</span></div>
+    </div>
+    <div class="xl"><span>’15</span><span>’16</span><span>’17</span><span>’18</span><span>’19</span><span>’20</span><span>’21</span><span>’22</span><span>’23</span><span>’24</span><span>’25</span></div>
+    <p class="src">10년 전(2015년)보다 18만 명 넘게 적어요. 자료: 국가데이터처 「출생 통계」</p>
+   </div>
+   <div class="think"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-think"/></svg><div><b>생각해 봐요</b>아기가 늘어난 것은 좋은 소식인데, 왜 아직도 걱정하는 사람이 많을까요?</div></div>
+  </article>
+
+  <article class="art" id="b-a2">
+   <div class="ah">
+    <div><span class="tag">기사 2 · 초등학교 1학년</span><h3>올해 초등학교 1학년, 처음으로 30만 명보다 적어요</h3><div class="date">2026년 1월 교육부 자료</div></div>
+    <div class="pic"><svg class="scene" viewBox="0 0 320 180" role="img" aria-label="책상은 많은데 학생은 세 명뿐인 교실 그림">
+     <rect width="320" height="180" rx="18" style="fill:light-dark(#fff7f3,#241a18)"/>
+     <rect x="70" y="14" width="180" height="50" rx="6" fill="#2f6b4f"/><rect x="66" y="62" width="188" height="6" rx="3" fill="#c98b5e"/>
+     <text x="160" y="46" text-anchor="middle" font-family="Jua" font-size="20" fill="#fff">1학년 1반</text>
+     <g fill="#e3c4a4">
+      <rect x="30" y="92" width="44" height="10" rx="3"/><rect x="100" y="92" width="44" height="10" rx="3"/><rect x="176" y="92" width="44" height="10" rx="3"/><rect x="246" y="92" width="44" height="10" rx="3"/>
+      <rect x="30" y="142" width="44" height="10" rx="3"/><rect x="100" y="142" width="44" height="10" rx="3"/><rect x="176" y="142" width="44" height="10" rx="3"/><rect x="246" y="142" width="44" height="10" rx="3"/>
+     </g>
+     <g stroke="#c9a582" stroke-width="3"><path d="M34 102v12M70 102v12M104 102v12M140 102v12M180 102v12M216 102v12M250 102v12M286 102v12M34 152v12M70 152v12M104 152v12M140 152v12M180 152v12M216 152v12M250 152v12M286 152v12"/></g>
+     <use href="#i-p" x="112" y="62" width="22" height="31" style="color:#ff8a75"/>
+     <use href="#i-p" x="258" y="62" width="22" height="31" style="color:#ffb23e"/>
+     <use href="#i-p" x="40" y="112" width="22" height="31" style="color:#6aa9e8"/>
+    </svg></div>
+   </div>
+   <p class="sum">2026년 초등학교 1학년은 <b>약 29만 8천 명</b>으로 예상돼요. 3년 만에 <b>4명 가운데 1명꼴</b>로 줄었어요.</p>
+   <p>2023년만 해도 초등학교 1학년은 40만 명이 넘었어요. 그런데 2024년에는 약 35만 명, 2025년에는 약 32만 명으로 해마다 크게 줄었어요. 교육부는 2026년 1학년이 약 29만 8천 명일 것으로 내다봤어요. 3년 사이에 25.8%가 줄어든 셈이에요. 2031년에는 <strong>약 22만 명</strong>까지 줄어들 것으로 예상돼요.</p>
+   <p><strong>신입생이 한 명도 없는 초등학교</strong>도 늘고 있어요. 2026학년도에는 210곳이었어요. 2021학년도에는 116곳이었으니, 5년 사이에 81%나 늘어난 거예요.</p>
+   <p>학생이 줄면서 문을 닫는 학교(폐교)도 생기고 있어요. 서울의 학생 수는 지난해 약 74만 명에서 2031년 약 53만 명으로 줄어들 것으로 보여요. 그래서 서울시교육청은 문을 닫은 학교의 땅과 건물을 어떻게 쓸지에 관한 5년 계획을 처음으로 내놓았어요.</p>
+   <div class="fig">
+    <h4>초등학교 1학년 학생 수</h4>
+    <p class="unit">단위: 만 명 · 점선 막대는 교육부가 예상한 숫자예요</p>
+    <div class="cols" role="img" aria-label="초등학교 1학년 수: 2023년 40.2만 명, 2025년 32.4만 명, 2026년 29.8만 명 예상, 2031년 22.0만 명 예상">
+     <div style="--h:80.4%"><span>40.2</span></div><div style="--h:70.8%"><span>35.4</span></div><div style="--h:64.8%"><span>32.4</span></div><div class="p" style="--h:59.6%"><span>29.8</span></div><div class="p hide-s" style="--h:55.6%"><span>27.8</span></div><div class="p hide-s" style="--h:52.4%"><span>26.2</span></div><div class="p hide-s" style="--h:49.6%"><span>24.8</span></div><div class="p hide-s" style="--h:46.4%"><span>23.2</span></div><div class="p" style="--h:44%"><span>22.0</span></div>
+    </div>
+    <div class="xl"><span>’23</span><span>’24</span><span>’25</span><span>’26</span><span>’27</span><span>’28</span><span>’29</span><span>’30</span><span>’31</span></div>
+    <p class="src">자료: 한국교육개발원 교육통계(2023~2025년), 교육부 「초중고 학생 수 추계」(2026년부터)</p>
+   </div>
+   <div class="fig">
+    <h4>신입생이 한 명도 없는 초등학교</h4>
+    <div class="hb"><span class="l">2021학년도</span><span class="t"><i class="g" style="--w:44%"></i><b>116곳</b></span></div>
+    <div class="hb"><span class="l">2026학년도</span><span class="t"><i style="--w:80%"></i><b>210곳</b></span></div>
+    <p class="src">자료: 국회에 제출된 교육부 자료(언론 보도)</p>
+   </div>
+   <div class="think"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-think"/></svg><div><b>생각해 봐요</b>우리 학교 1학년은 몇 명일까요? 우리가 1학년이었을 때와 비교해 봐요.</div></div>
+  </article>
+
+  <article class="art" id="b-a3">
+   <div class="ah">
+    <div><span class="tag">기사 3 · 노인 인구</span><h3>노인이 5명 가운데 1명! ‘초고령사회’가 되었어요</h3><div class="date">2026년 7월 28일 발표 자료</div></div>
+    <div class="pic"><svg class="scene" viewBox="0 0 320 180" role="img" aria-label="공원 의자에 할머니, 할아버지가 앉아 있고 어린이 한 명이 공을 들고 있는 그림">
+     <rect width="320" height="180" rx="18" style="fill:light-dark(#fff7f3,#241a18)"/>
+     <circle cx="56" cy="60" r="34" fill="#7cc576"/><rect x="52" y="80" width="8" height="70" fill="#9a6644"/><circle cx="276" cy="52" r="28" fill="#8fd189"/><rect x="272" y="68" width="8" height="82" fill="#9a6644"/>
+     <path d="M0 150h320v30H0z" fill="#c8e6b8"/>
+     <rect x="92" y="112" width="140" height="10" rx="4" fill="#9a6644"/><rect x="92" y="92" width="140" height="8" rx="4" fill="#9a6644"/><path d="M100 122v28M224 122v28" stroke="#7a4e33" stroke-width="6"/>
+     <use href="#i-e" x="104" y="70" width="40" height="46" style="color:#8d97ad"/>
+     <use href="#i-e" x="148" y="70" width="40" height="46" style="color:#7c869c"/>
+     <use href="#i-e" x="188" y="70" width="40" height="46" style="color:#a3acbf"/>
+     <use href="#i-p" x="248" y="112" width="24" height="36" style="color:#ffb23e"/><circle cx="282" cy="140" r="8" fill="#e2543e"/>
+    </svg></div>
+   </div>
+   <p class="sum">65세 이상 노인은 <b>1,072만 명</b>, 전체 인구의 <b>20.7%</b>예요. 노인이 어린이보다 <b>두 배 넘게</b> 많아졌어요.</p>
+   <p>2025년 11월 1일을 기준으로 조사해 보니, 우리나라 인구 다섯 명 가운데 한 명 이상이 65세 이상 노인이었어요. 국제연합(UN)은 노인이 20% 이상인 사회를 <strong>초고령사회</strong>라고 불러요. 반면 0~14세 어린이는 522만 명(10.1%)으로, 한 해 전보다 3.6% 줄었어요.</p>
+   <p>어린이 100명당 노인이 몇 명인지 나타내는 ‘노령화지수’는 205.2였어요. 어린이 100명이 있으면 노인은 205명쯤 있는 셈이에요. 전국 229개 시군구 가운데 224곳에서 노인이 어린이보다 많았어요. 주로 일하는 나이인 15~64세 인구의 비율은 69.2%로, 2015년(73.4%)부터 계속 줄고 있어요.</p>
+   <p>2025년에도 <strong>세상을 떠난 사람이 태어난 아기보다 많았어요</strong>. 이것을 ‘데드크로스’라고 하는데, 벌써 6년째예요. 전체 인구는 한 해 전보다 1만 2천 명 늘었지만, 이는 외국인이 6만 6천 명 늘었기 때문이에요. 우리나라 사람(내국인)은 5만 4천 명 줄었어요.</p>
+   <div class="fig">
+    <h4>우리나라 인구를 100명으로 줄여 본다면?</h4>
+    <p class="unit">2025년 11월 1일 기준 · 사람 그림 1개 = 1명</p>
+    <div class="key"><span><i style="background:#ffb23e"></i>어린이(0~14세) 10명</span><span><i style="background:var(--a)"></i>일하는 나이(15~64세) 69명</span><span><i style="background:#7c869c"></i>노인(65세 이상) 21명</span></div>
+    <div class="picto sm" style="max-width:520px" data-p="i-p,10,o;i-p,69,a;i-e,21,s"></div>
+    <p class="src">비율(10.1%, 69.2%, 20.7%)을 반올림해 100명으로 나타냈어요. 자료: 국가데이터처 「2025년 인구주택총조사」</p>
+   </div>
+   <div class="think"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-think"/></svg><div><b>생각해 봐요</b>우리 동네에는 어린이를 위한 시설과 어르신을 위한 시설 가운데 무엇이 더 많을까요?</div></div>
+  </article>
+ </div></div>
+
+ <div class="band future" id="b-fut"><div class="wrap">
+  <h2 class="part">미래에는 어떤 문제가 생길까요?</h2>
+  <p class="part-sub">통계 기관이 계산한 미래 인구 예측(장래인구추계)을 바탕으로 정리했어요.</p>
+  <article class="art">
+   <div class="ah"><div><span class="tag">미래 이야기</span><h3>인구가 줄어드는 미래, 우리 사회는 어떻게 달라질까요?</h3></div>
+    <div class="pic"><svg class="scene" viewBox="0 0 320 180" role="img" aria-label="2022년 마을에는 사람이 많고 2072년 마을에는 사람이 적고 노인이 많은 그림">
+     <rect width="320" height="180" rx="18" style="fill:light-dark(#fff7f3,#241a18)"/><path d="M160 16v150" stroke="#d9c7b8" stroke-width="2" stroke-dasharray="6 6"/>
+     <text x="80" y="34" text-anchor="middle" font-family="Jua" font-size="20" fill="#d4472f">2022년</text><text x="240" y="34" text-anchor="middle" font-family="Jua" font-size="20" fill="#d4472f">2072년</text>
+     <g style="color:#ffb23e"><use href="#i-p" x="20" y="100" width="18" height="26"/><use href="#i-p" x="40" y="130" width="18" height="26"/></g>
+     <g style="color:#e2543e"><use href="#i-p" x="40" y="64" width="18" height="26"/><use href="#i-p" x="62" y="96" width="18" height="26"/><use href="#i-p" x="84" y="64" width="18" height="26"/><use href="#i-p" x="104" y="100" width="18" height="26"/><use href="#i-p" x="86" y="132" width="18" height="26"/><use href="#i-p" x="120" y="70" width="18" height="26"/><use href="#i-p" x="64" y="132" width="18" height="26"/></g>
+     <g style="color:#7c869c"><use href="#i-e" x="112" y="132" width="22" height="26"/><use href="#i-e" x="130" y="104" width="22" height="26"/></g>
+     <g style="color:#ffb23e"><use href="#i-p" x="184" y="130" width="18" height="26"/></g>
+     <g style="color:#e2543e"><use href="#i-p" x="196" y="70" width="18" height="26"/><use href="#i-p" x="222" y="104" width="18" height="26"/><use href="#i-p" x="250" y="66" width="18" height="26"/></g>
+     <g style="color:#7c869c"><use href="#i-e" x="206" y="132" width="22" height="26"/><use href="#i-e" x="236" y="134" width="22" height="26"/><use href="#i-e" x="264" y="104" width="22" height="26"/><use href="#i-e" x="270" y="134" width="22" height="26"/></g>
+    </svg></div>
+   </div>
+   <p class="sum">2072년 우리나라 인구는 <b>약 3,622만 명</b>으로 줄고, <b>두 사람 가운데 한 명</b>꼴로 노인이 될 것으로 예상돼요.</p>
+   <p>미래를 정확히 알 수는 없지만, 지금의 자료로 앞으로의 일을 짐작해 볼 수는 있어요. 국가데이터처는 태어나는 아기, 세상을 떠나는 사람, 나라 안팎으로 오가는 사람의 수를 바탕으로 앞으로 50년 동안의 인구를 계산해요. 2023년 12월 계산에 따르면, 2022년 5,167만 명이던 인구는 2072년 3,622만 명까지 줄어요. <strong>약 1,500만 명</strong>이 줄어드는 거예요. 1977년 무렵의 인구와 비슷해요.</p>
+   <p>더 큰 변화는 <strong>나이 구성</strong>이에요. 노인은 17.4%에서 47.7%로 늘고, 어린이는 11.5%에서 6.6%로, 일하는 나이 인구는 71.1%에서 45.8%로 줄어들어요. 우리나라 사람을 나이순으로 한 줄로 세웠을 때 한가운데 사람의 나이(중위연령)는 63.4세가 될 것으로 보여요.</p>
+   <div class="fig">
+    <h4>우리나라 사람을 20명으로 줄여 본다면?</h4>
+    <p class="unit">2072년은 예상 숫자 · 비율을 반올림해 20명으로 나타냈어요</p>
+    <div class="key"><span><i style="background:#ffb23e"></i>어린이(0~14세)</span><span><i style="background:var(--a)"></i>일하는 나이(15~64세)</span><span><i style="background:#7c869c"></i>노인(65세 이상)</span></div>
+    <div class="prow"><div class="l">2022년<small>어린이 2 · 일하는 나이 14 · 노인 4</small></div><div class="picto" data-p="i-p,2,o;i-p,14,a;i-e,4,s"></div></div>
+    <div class="prow"><div class="l">2072년(예상)<small>어린이 1 · 일하는 나이 9 · 노인 10</small></div><div class="picto" data-p="i-p,1,o;i-p,9,a;i-e,10,s"></div></div>
+    <p class="src">자료: 통계청 「장래인구추계: 2022~2072년」(2023년 12월)</p>
+   </div>
+   <h3 style="font-size:28px;margin-top:26px">이런 문제가 생길 수 있어요</h3>
+   <div class="probs">
+    <div><b>일할 사람이 부족해요</b><p>공장, 농촌, 병원, 돌봄 시설처럼 사람 손이 꼭 필요한 곳에서 일손을 구하기 어려워지고, 나라 경제의 힘도 약해질 수 있어요.</p></div>
+    <div><b>돌봄 부담이 커져요</b><p>일하는 나이 100명이 돌봐야 하는 어린이와 노인의 수(총부양비)가 40.6명에서 118.5명으로 늘어요. 지금은 일하는 사람 5명이 2명쯤 돌본다면, 50년 뒤에는 1명이 1명 넘게 돌봐야 해요.</p></div>
+    <div><b>학교와 어린이 시설이 줄어요</b><p>초등학생 나이(6~11세) 어린이는 약 270만 명(2022년)에서 약 156만 명(2040년)으로 줄 것으로 보여요. 소아청소년과와 놀이터도 함께 줄 수 있어요.</p></div>
+    <div><b>마을이 사라질 수 있어요</b><p>젊은 사람들이 대도시로 떠난 지역은 사람이 거의 남지 않는 ‘지역 소멸’이 걱정돼요. 나라를 지킬 군인, 아픈 사람을 돌볼 사람도 부족해질 수 있어요.</p></div>
+   </div>
+   <p class="hope"><b>미래는 바뀔 수 있어요!</b> 2023년 예측에서는 2025년 합계출산율을 0.65명으로 보았지만, 실제로는 0.80명으로 더 높았어요. 다만 2.1명에는 아직 크게 못 미쳐서, 인구가 줄고 노인이 많아지는 흐름은 당분간 이어질 가능성이 커요.</p>
+  </article>
+ </div></div>
+
+ <div class="band" id="b-sci"><div class="wrap">
+  <h2 class="part">과학은 어떻게 도울 수 있을까요?</h2>
+  <p class="part-sub">이런 생각을 해 볼 수 있어요. 여러분의 아이디어를 더해 보세요.</p>
+  <div class="sci">
+   <div><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" style="fill:var(--tint)"/><rect x="16" y="14" width="24" height="20" rx="6" style="fill:var(--a)"/><circle cx="23" cy="24" r="3" fill="#fff"/><circle cx="33" cy="24" r="3" fill="#fff"/><rect x="18" y="36" width="20" height="10" rx="3" style="fill:var(--a)"/></svg><b>돌봄 로봇</b><p>혼자 지내는 어르신에게 약 먹을 시간을 알려 주고 말벗이 되어 주는 로봇이 있다면 어떨까요?</p></div>
+   <div><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" style="fill:var(--tint)"/><path d="M14 40h28M18 40V26l10-8 10 8v14" stroke="var(--a)" stroke-width="4" fill="none" stroke-linejoin="round"/><circle cx="40" cy="16" r="6" fill="#ffc83d"/></svg><b>자동화와 스마트 농장</b><p>일손이 부족한 공장과 농촌에서 기계와 센서가 사람의 일을 나누어 맡을 수 있어요.</p></div>
+   <div><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" style="fill:var(--tint)"/><rect x="14" y="16" width="28" height="20" rx="3" style="fill:var(--a)"/><path d="M28 21v10M23 26h10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M22 42h12" stroke="var(--a)" stroke-width="4" stroke-linecap="round"/></svg><b>원격 진료</b><p>병원이 먼 마을에서도 화면으로 의사를 만나 진료를 받을 수 있다면 도움이 될까요?</p></div>
+  </div>
+  <div class="talk"><b>함께 토의해 봐요</b><ol><li>아기를 낳고 키우기 좋은 사회가 되려면 무엇이 필요할까요?</li><li>과학 기술이 일손 부족을 채울 때, 좋은 점과 걱정되는 점은 무엇일까요?</li></ol></div>
+ </div></div>
+
+ <div class="band" id="b-word" style="padding-top:0"><div class="wrap">
+  <h2 class="part" style="margin-bottom:16px">낱말 풀이</h2>
+  <div class="words">
+   <div><b>출생아</b>새로 태어난 아기</div>
+   <div><b>합계출산율</b>여성 한 명이 평생 낳을 것으로 예상되는 평균 아기 수. 약 2.1명은 되어야 인구가 유지돼요.</div>
+   <div><b>저출산</b>태어나는 아기 수가 줄어드는 현상. ‘저출생’이라고도 해요.</div>
+   <div><b>OECD</b>경제협력개발기구. 우리나라를 포함한 38개 나라가 함께하는 국제기구</div>
+   <div><b>추계</b>지금까지의 자료로 앞으로의 수를 미리 계산해 짐작하는 것</div>
+   <div><b>초고령사회</b>65세 이상 인구가 전체의 20% 이상인 사회</div>
+   <div><b>생산연령인구</b>주로 일을 하는 나이인 15~64세 인구</div>
+   <div><b>데드크로스</b>한 해 동안 세상을 떠난 사람이 태어난 아기보다 많아지는 현상</div>
+   <div><b>중위연령</b>인구를 나이순으로 세웠을 때 한가운데 있는 사람의 나이</div>
+   <div><b>총부양비</b>일하는 나이 인구 100명이 함께 돌봐야 하는 어린이와 노인의 수</div>
+  </div>
+ </div></div>
+
+ <div class="band" id="b-quiz" style="padding-top:0"><div class="wrap">
+  <h2 class="part" style="margin-bottom:16px">OX 퀴즈</h2>
+  <div class="quiz">
+   <div class="qz" data-a="X" data-why="2025년 합계출산율은 0.80명으로, 2.1명에 크게 못 미쳐요."><p>1. 2025년 우리나라 합계출산율은 인구가 줄지 않는 데 필요한 2.1명보다 높다.</p><div class="btns"><button>O</button><button>X</button></div><p class="fb" aria-live="polite"></p></div>
+   <div class="qz" data-a="O" data-why="2026년 1학년은 약 29만 8천 명으로 예상돼요."><p>2. 2026년 초등학교 1학년은 처음으로 30만 명보다 적을 것으로 예상된다.</p><div class="btns"><button>O</button><button>X</button></div><p class="fb" aria-live="polite"></p></div>
+   <div class="qz" data-a="O" data-why="65세 이상 인구가 20.7%로, 20%를 넘었어요."><p>3. 우리나라는 65세 이상 인구가 20%가 넘는 ‘초고령사회’가 되었다.</p><div class="btns"><button>O</button><button>X</button></div><p class="fb" aria-live="polite"></p></div>
+  </div>
+  <p class="score" aria-live="polite"></p>
+  <details class="refs"><summary>출처 보기</summary>
+   <h4>기사 1 · 출생아와 합계출산율</h4><ol>
+    <li>KDI 경제교육·정보센터, 국가데이터처 「2025년 출생 통계」(2026. 8. 26.) 요약. <a href="https://eiec.kdi.re.kr/policy/materialView.do?num=285815">링크</a></li>
+    <li>뉴시스(2026. 2. 25.), 「합계출산율 4년 만에 ‘0.8명대’ 찍었다…출생아 증가 대부분 ‘첫째’」. <a href="https://www.newsis.com/view/NISX20260225_0003525439">링크</a></li>
+    <li>트윅(2026. 8. 26.), 「지난해 출생아 2년 연속 증가…합계출산율 0.8명대 회복」. <a href="https://twig24.com/news/2026/08/26/20260826500109">링크</a></li>
+    <li>한국보건사회연구원, 『보건복지 이슈앤포커스』 제468호. <a href="https://www.kihasa.re.kr/api/kihasa/file/download?seq=33748">링크</a></li>
+    <li>BusinessWorld(2026. 2.), “South Korea’s birthrate, the world’s lowest, rises again”. <a href="https://www.bworldonline.com/?p=732803">링크</a></li></ol>
+   <h4>기사 2 · 초등학교 입학생</h4><ol start="6">
+    <li>SBS Biz(2026. 1. 13.), 「“폐교되는 거 아니죠?”…올 초등학교 입학생 30만명 붕괴」. <a href="https://biz.sbs.co.kr/amp/article/20000284389">링크</a></li>
+    <li>한국교육신문, 2026학년도 입학예정자 0명 초등학교 현황 보도. <a href="https://hangyo.com/news/article.html?no=106989">링크</a></li>
+    <li>한국경제(2026. 3. 18.), 서울교육청 「학교 이전적지·폐교 활용 5개년 전략계획」 보도. <a href="https://www.hankyung.com/article/202603180164i">링크</a></li></ol>
+   <h4>기사 3 · 초고령사회</h4><ol start="9">
+    <li>머니투데이(2026. 7. 28.), 「韓 초고령사회 진입, 65세 이상 20%↑…생산연령인구 70% 아래로」. <a href="https://www.mt.co.kr/economy/2026/07/28/2026072809595898409">링크</a></li>
+    <li>아시아경제(2026. 2. 25.), 「에코붐 세대 결혼·출산 본격화」. <a href="https://view.asiae.co.kr/article/2026022509505496898">링크</a></li>
+    <li>뉴시스(2024. 12. 24.), 「‘고령사회’ 6년 만에 ‘초고령사회’ 진입」. <a href="https://www.newsis.com/view/NISX20241224_0003009282">링크</a></li></ol>
+   <h4>미래 이야기 · 미래의 인구</h4><ol start="12">
+    <li>대한민국 정책브리핑, 「장래인구추계: 2022~2072년」. <a href="https://www.korea.kr/briefing/policyBriefingView.do?newsId=156605259">링크</a></li>
+    <li>뉴시스(2023. 12. 14.), 「50년 뒤 생산인구 1658만명…총부양비 119명」. <a href="https://www.newsis.com/view/NISX20231214_0002558157">링크</a></li>
+    <li>서울신문(2023. 12. 15.), 「2025년 인구 ‘데드크로스’ 가속… 50년 뒤엔 둘 중 한 명은 고령층」. <a href="https://m.seoul.co.kr/news/2023/12/15/20231215001005">링크</a></li>
+    <li>뉴시스(2024. 9. 23.), 세계와 한국의 인구 전망 보도. <a href="https://www.newsis.com/view/NISX20240923_0002895508">링크</a></li></ol>
+  </details>
+ </div></div>
+</section>
+
+<!-- ===================== ② 환경오염 ===================== -->
+<section data-view="environment" hidden>
+ <div class="band thero"><div class="wrap th">
+  <div>
+   <div class="num">미래 사회 문제 탐구 ②</div>
+   <h1>환경오염</h1>
+   <p class="q">더 뜨거워지는 지구, 늘어나는 플라스틱. 미래에는 어떤 일이 생길까요?</p>
+   <ul class="glance">
+    <li data-n="1">최근 3년의 여름이 기상 관측 이래 가장 더운 여름 1~3위를 모두 차지했어요.</li>
+    <li data-n="2">플라스틱을 줄이자는 세계의 약속은 아직 정해지지 못했어요.</li>
+    <li data-n="3">교실에서 나온 플라스틱 쓰레기 10개 중 9개는 먹고 마신 것의 포장이었어요.</li>
+   </ul>
+  </div>
+  <div><svg class="scene" viewBox="0 0 320 170" role="img" aria-label="뜨거운 해 아래 체온계를 꽂은 지구와, 바다에 떠다니는 플라스틱 병 그림"><use href="#hotearth"/></svg>
+   <p style="font-size:15px;color:var(--soft);margin:8px 0 0;text-align:center">지구는 점점 뜨거워지고, 바다에는 플라스틱이 쌓이고 있어요.</p></div>
+ </div></div>
+ <nav class="jump" aria-label="이 화면 바로 가기"><div class="wrap">
+  <button data-jump="e-a1">기사 1 · 폭염</button><button data-jump="e-a2">기사 2 · 플라스틱 약속</button><button data-jump="e-a3">기사 3 · 교실 쓰레기</button><button data-jump="e-fut">미래 이야기</button><button data-jump="e-sci">과학으로 해결하기</button><button data-jump="e-word">낱말 풀이</button><button data-jump="e-quiz">OX 퀴즈</button>
+ </div></nav>
+
+ <div class="band"><div class="wrap">
+  <h2 class="part">지금 어떤 일이 일어나고 있을까요?</h2>
+  <p class="part-sub">최근 뉴스와 기상청·연구 기관 자료를 쉽게 정리한 기사 3편이에요.</p>
+
+  <article class="art" id="e-a1">
+   <div class="ah">
+    <div><span class="tag">기사 1 · 폭염과 열대야</span><h3>3년 연속 ‘가장 더운 여름’! 폭염과 열대야가 2~3배로 늘었어요</h3><div class="date">2026년 9월 3일 발표 자료</div></div>
+    <div class="pic"><svg class="scene" viewBox="0 0 320 180" role="img" aria-label="낮에는 뜨거운 해가 도시를 비추고, 밤에는 달이 떴는데도 더워서 땀 흘리는 어린이 그림">
+     <rect width="160" height="180" rx="18" fill="#ffe2a8"/><rect x="160" width="160" height="180" rx="18" fill="#2b3a6b"/><rect x="150" width="20" height="180" fill="#2b3a6b"/><rect x="150" width="10" height="180" fill="#ffe2a8"/>
+     <circle cx="76" cy="50" r="26" fill="#ff8a1e"/><g stroke="#ff8a1e" stroke-width="4" stroke-linecap="round"><path d="M76 10v8M76 82v8M36 50h8M108 50h8M48 22l6 6M98 72l6 6M48 78l6-6M98 28l6-6"/></g>
+     <g fill="#f0b46a"><rect x="14" y="110" width="30" height="70"/><rect x="50" y="96" width="34" height="84"/><rect x="90" y="120" width="28" height="60"/><rect x="122" y="104" width="26" height="76"/></g>
+     <path d="M30 104 q4 -8 0 -14 M66 90 q4 -8 0 -14 M104 114 q4 -8 0 -14" stroke="#e2543e" stroke-width="3" fill="none" stroke-linecap="round"/>
+     <path d="M266 26 a20 20 0 1 0 16 32 a15 15 0 0 1 -16 -32z" fill="#ffe07a"/><g fill="#fff"><circle cx="200" cy="30" r="2"/><circle cx="296" cy="90" r="2"/><circle cx="186" cy="80" r="1.6"/></g>
+     <rect x="186" y="132" width="110" height="26" rx="8" fill="#6c7bb5"/><rect x="186" y="124" width="34" height="14" rx="6" fill="#e8ecff"/>
+     <circle cx="212" cy="116" r="15" fill="#ffd7b8"/><path d="M204 116 h6 M216 116 h6" stroke="#1c2230" stroke-width="2.4" stroke-linecap="round"/><path d="M206 124 q6 -3 12 0" stroke="#1c2230" stroke-width="2" fill="none"/>
+     <path d="M228 104 q4 6 0 10 q-4 -4 0 -10z M234 116 q3 5 0 8 q-3 -3 0 -8z" fill="#7fc8f8"/>
+     <text x="262" y="122" font-family="Jua" font-size="17" fill="#ffe07a">덥다…</text>
+    </svg></div>
+   </div>
+   <p class="sum">최근 3년의 여름이 관측 이래 <b>가장 더운 여름 1~3위</b>를 모두 차지했어요. 무더위는 더 일찍 시작해 더 늦게 끝나요.</p>
+   <p>2026년 6~8월 전국 평균기온은 25.4도였어요. 보통 해(평년)보다 1.7도 높았어요. 1973년 이후 2025년(25.7도), 2024년(25.6도)에 이어 <strong>세 번째로 더운 여름</strong>이었어요. 우리나라 주변 바다의 여름철 평균 온도도 24.3도로 최근 10년 가운데 가장 높았어요.</p>
+   <p>더운 날도 크게 늘었어요. 최근 10년(2016~2025년) 동안 한 해 평균 <strong>폭염일수는 18.3일</strong>로, 50여 년 전 10년(1973~1982년)의 8.3일보다 2.2배 많았어요. 밤에도 25도 아래로 내려가지 않는 <strong>열대야는 4.1일에서 12.2일</strong>로 약 3배가 되었어요. 폭염이 시작되는 날은 열흘 넘게 빨라지고, 끝나는 날은 열흘쯤 늦어졌어요. 2025년 여름 서울에는 열대야가 46일이나 나타났는데, 1908년 관측을 시작한 이래 가장 많았어요.</p>
+   <p>과학자들은 석탄, 석유 같은 화석 연료를 태울 때 나오는 <strong>온실가스</strong>가 지구를 점점 덥게 만드는 주된 원인이라고 설명해요.</p>
+   <div class="fig">
+    <h4>가장 더웠던 여름 순위</h4>
+    <p class="unit">6~8월 전국 평균기온 · 1973년 이후</p>
+    <div class="hb"><span class="l">1위 2025년</span><span class="t"><i style="--w:80%;background:#e2543e"></i><b>25.7도</b></span></div>
+    <div class="hb"><span class="l">2위 2024년</span><span class="t"><i style="--w:78%;background:#f07a3a"></i><b>25.6도</b></span></div>
+    <div class="hb"><span class="l">3위 2026년</span><span class="t"><i style="--w:76%;background:#f5a23a"></i><b>25.4도</b></span></div>
+    <p class="src">세 해의 차이는 0.3도뿐이에요. 막대는 20도부터 그렸어요. 자료: 기상청 「2026년 여름철 기후 특성」</p>
+   </div>
+   <div class="fig">
+    <h4>한 해 평균 폭염일수와 열대야일수, 50년 전과 비교</h4>
+    <p class="unit">해 그림 1개 = 폭염 1일 · 달 그림 1개 = 열대야 1일 (반올림)</p>
+    <div class="two">
+     <div><b class="jua" style="font-size:20px">폭염일수</b>
+      <div class="prow"><div class="l">1973~1982년</div><div class="picto" data-p="i-sun,8,sun"><span class="v">8.3일</span></div></div>
+      <div class="prow"><div class="l">2016~2025년</div><div class="picto" data-p="i-sun,18,sun"><span class="v">18.3일</span></div></div></div>
+     <div><b class="jua" style="font-size:20px">열대야일수</b>
+      <div class="prow"><div class="l">1973~1982년</div><div class="picto" data-p="i-moon,4,moon"><span class="v">4.1일</span></div></div>
+      <div class="prow"><div class="l">2016~2025년</div><div class="picto" data-p="i-moon,12,moon"><span class="v">12.2일</span></div></div></div>
+    </div>
+    <p class="src">자료: 기상청 「우리나라 폭염·열대야 발생 특성 변화」(2026년 7월)</p>
+   </div>
+   <div class="think"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-think"/></svg><div><b>생각해 봐요</b>폭염이 열흘 일찍 시작되고 열흘 늦게 끝나면, 우리 학교생활은 어떻게 달라질까요?</div></div>
+  </article>
+
+  <article class="art" id="e-a2">
+   <div class="ah">
+    <div><span class="tag">기사 2 · 플라스틱 협약</span><h3>플라스틱을 줄이자는 세계의 약속, 아직 정하지 못했어요</h3><div class="date">2025년 8월 15일 회의 결과</div></div>
+    <div class="pic"><svg class="scene" viewBox="0 0 320 180" role="img" aria-label="둥근 회의 탁자에 여러 나라 대표가 앉아 플라스틱 병을 두고 서로 다른 의견을 말하는 그림">
+     <rect width="320" height="180" rx="18" style="fill:light-dark(#eef8ff,#16273a)"/>
+     <ellipse cx="160" cy="118" rx="120" ry="40" fill="#c98b5e"/><ellipse cx="160" cy="112" rx="120" ry="40" fill="#e3b98f"/>
+     <g><use href="#i-p" x="40" y="70" width="26" height="36" style="color:#e2543e"/><use href="#i-p" x="92" y="50" width="26" height="36" style="color:#1b8fd6"/><use href="#i-p" x="148" y="44" width="26" height="36" style="color:#2fa35a"/><use href="#i-p" x="204" y="50" width="26" height="36" style="color:#ffb020"/><use href="#i-p" x="254" y="70" width="26" height="36" style="color:#4b45d1"/></g>
+     <path d="M154 96h12v6l4 5v26a4 4 0 0 1-4 4h-12a4 4 0 0 1-4-4v-26l4-5z" fill="#e8f6ff" stroke="#5aa9dd" stroke-width="2.5"/>
+     <rect x="14" y="14" width="96" height="32" rx="14" fill="#fff" stroke="#1b8fd6" stroke-width="2"/><text x="62" y="36" text-anchor="middle" font-family="Jua" font-size="16" fill="#1170b8">덜 만들자!</text>
+     <rect x="210" y="14" width="96" height="32" rx="14" fill="#fff" stroke="#e2543e" stroke-width="2"/><text x="258" y="36" text-anchor="middle" font-family="Jua" font-size="16" fill="#d4472f">그건 곤란해!</text>
+    </svg></div>
+   </div>
+   <p class="sum">185개 나라가 모였지만, <b>플라스틱을 처음부터 덜 만들지</b>를 두고 의견이 갈려 또 결론을 내지 못했어요.</p>
+   <p>플라스틱 오염을 막으려면 모든 나라가 함께 지킬 약속, 곧 <strong>협약</strong>이 필요해요. 2025년 8월 스위스 제네바에 185개 나라 대표가 모여 협약을 만들려 했어요. 예정된 마지막 날을 하루 넘겨 가며 이야기했지만, 끝내 완성하지 못했어요. 2024년 11월 우리나라 부산 회의에 이어 <strong>두 번 연속</strong> 결론을 내지 못한 거예요.</p>
+   <p>가장 크게 부딪친 문제는 ‘생산량 줄이기’였어요. 유럽연합(EU)과 영국 등은 플라스틱을 덜 만들고 해로운 화학 물질도 차례로 없애자고 했어요. 반면 사우디아라비아 같은 산유국과 미국은 경제에 부담이 된다며 반대했어요. 반대하는 나라들은 재활용과 재사용으로 해결하자고 했지만, 지금 플라스틱 재활용률이 <strong>10%도 안 되기</strong> 때문에 그것만으로는 부족하다는 비판이 나와요.</p>
+   <div class="fig">
+    <h4>두 편의 생각</h4>
+    <div class="two">
+     <div style="background:var(--bg);border-radius:16px;padding:14px 16px;border-top:6px solid #1b8fd6"><b class="jua" style="font-size:20px;color:#1170b8">“처음부터 덜 만들어요”</b><p style="margin:4px 0 0;font-size:16px">유럽연합(EU), 영국 등<br>생산을 줄이고 해로운 화학 물질도 없애자.</p></div>
+     <div style="background:var(--bg);border-radius:16px;padding:14px 16px;border-top:6px solid #e2543e"><b class="jua" style="font-size:20px;color:#d4472f">“다시 쓰고 재활용해요”</b><p style="margin:4px 0 0;font-size:16px">산유국, 미국 등<br>생산을 줄이면 경제에 부담이 된다.</p></div>
+    </div>
+   </div>
+   <div class="fig">
+    <h4>플라스틱 협약, 지금까지 어떻게 되었을까?</h4>
+    <ol class="tl">
+     <li><b>2022년 3월</b>유엔환경총회에서 협약을 만들기로 결정</li>
+     <li class="x"><b>2024년 11월 · 부산</b>결론을 내지 못하고 이어서 열기로 함</li>
+     <li class="x"><b>2025년 8월 · 제네바</b>185개 나라가 모였지만 또 결론을 내지 못함</li>
+     <li><b>2026년 2월</b>새 의장을 뽑고 비공개 회의를 이어 감</li>
+     <li class="n"><b>2027년 3월</b>다음 공식 회의 예정</li>
+    </ol>
+    <p class="src">빨간 점은 결론을 내지 못한 회의예요. 자료: 유엔환경계획(UNEP), 언론 보도</p>
+   </div>
+   <style>.tl{list-style:none;margin:0;padding:0 0 0 26px;border-left:4px solid var(--line);display:grid;gap:12px}.tl li{position:relative;font-size:16px}.tl li::before{content:"";position:absolute;left:-37px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--a);border:3px solid var(--card)}.tl li.x::before{background:#e2543e}.tl li.n::before{background:var(--card);border-color:var(--a)}.tl b{display:block;font-size:17px}</style>
+   <div class="think"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-think"/></svg><div><b>생각해 봐요</b>내가 이 회의에 참가한 대표라면, 어떤 의견을 낼까요? 그 까닭은 무엇인가요?</div></div>
+  </article>
+
+  <article class="art" id="e-a3">
+   <div class="ah">
+    <div><span class="tag">기사 3 · 교실 속 플라스틱</span><h3>교실 플라스틱 쓰레기, 10개 중 9개는 ‘먹고 마신 것’</h3><div class="date">2025년 9월 30일 발표 자료</div></div>
+    <div class="pic"><svg class="scene" viewBox="0 0 320 180" role="img" aria-label="교실 쓰레기통에 음료 병과 과자 봉지가 넘치는 그림">
+     <rect width="320" height="180" rx="18" style="fill:light-dark(#eef8ff,#16273a)"/>
+     <path d="M0 150h320v30H0z" style="fill:light-dark(#d9e7f2,#20344a)"/>
+     <path d="M110 70h100l-10 90h-80z" fill="#5aa9dd"/><rect x="104" y="62" width="112" height="14" rx="6" fill="#3d8cc4"/>
+     <text x="160" y="128" text-anchor="middle" font-family="Jua" font-size="18" fill="#fff">플라스틱</text>
+     <g transform="rotate(-20 130 50)"><path d="M124 20h10v6l4 5v28a4 4 0 0 1-4 4h-10a4 4 0 0 1-4-4v-28l4-5z" fill="#e8f6ff" stroke="#5aa9dd" stroke-width="2.5"/><rect x="120" y="38" width="18" height="10" fill="#7cc576"/></g>
+     <g transform="rotate(18 186 46)"><path d="M180 16h10v6l4 5v28a4 4 0 0 1-4 4h-10a4 4 0 0 1-4-4v-28l4-5z" fill="#fff0e0" stroke="#f07a3a" stroke-width="2.5"/><rect x="176" y="34" width="18" height="10" fill="#f07a3a"/></g>
+     <path d="M146 34 l26 -6 l6 30 l-26 6z" fill="#ffc83d"/><path d="M150 40l20-4" stroke="#e2543e" stroke-width="3"/>
+     <path d="M232 140 l26 -8 l8 18 l-26 8z" fill="#ff8a75"/><g transform="rotate(80 70 140)"><path d="M64 120h10v6l4 5v22a4 4 0 0 1-4 4h-10a4 4 0 0 1-4-4v-22l4-5z" fill="#e8f6ff" stroke="#5aa9dd" stroke-width="2.5"/></g>
+    </svg></div>
+   </div>
+   <p class="sum">학생들이 버린 플라스틱의 <b>87%</b>가 음식과 음료 포장재였어요. 그중 <b>생수·음료병</b>이 가장 많았어요.</p>
+   <p>환경 단체 그린피스는 전국 7개 지역, 9개 학교의 초·중·고 학생 137명과 함께 교실 플라스틱을 조사했어요. 학생들은 자기가 쓰고 버린 플라스틱을 하나하나 기록했어요. 그 결과 음료를 포함한 <strong>식품 포장재가 87%</strong>였고, 그 가운데 <strong>생수와 음료를 담았던 일회용 플라스틱이 41.9%</strong>로 가장 많았어요.</p>
+   <p>그린피스는 생수·음료 회사들이 일회용 플라스틱을 얼마나 쓰는지 해마다 알리고, 용기를 다시 쓰거나 내용물만 다시 채워 쓰는(리필) 방식을 늘려야 한다고 요구했어요.</p>
+   <p>어린이와 청소년도 환경 문제를 심각하게 생각하고 있어요. 2025년 5월 전국 어린이·청소년 1,074명에게 가장 심각한 환경 문제를 여러 개 고르게 했더니, 폭염·가뭄·집중호우 같은 ‘이상 기후’를 가장 많이 골랐어요.</p>
+   <div class="two">
+    <div class="fig">
+     <h4>플라스틱 쓰레기 100개를 나눠 보면</h4>
+     <p class="unit">네모 1칸 = 쓰레기 1개 (반올림)</p>
+     <div class="key"><span><i style="background:#1b8fd6"></i>생수·음료 42개</span><span><i style="background:#7fc8f8"></i>그 밖의 식품 포장 45개</span><span><i style="background:#b9c2d0"></i>나머지 13개</span></div>
+     <div class="grid100" data-p="i-sq,42,blue;i-sq,45,lblue;i-sq,13,s"></div>
+     <p class="src">자료: 그린피스 「2025 플콕조사」</p>
+    </div>
+    <div class="fig">
+     <h4>어린이·청소년이 꼽은 심각한 환경 문제</h4>
+     <p class="unit">단위: % · 여러 개 고르기 · 1,074명</p>
+     <div class="hb"><span class="l">이상 기후</span><span class="t"><i style="--w:76%"></i><b>54.1%</b></span></div>
+     <div class="hb"><span class="l">플라스틱·쓰레기</span><span class="t"><i style="--w:70%"></i><b>49.4%</b></span></div>
+     <div class="hb"><span class="l">미세먼지</span><span class="t"><i style="--w:60%"></i><b>42.5%</b></span></div>
+     <p class="src">자료: 환경재단 어린이환경센터 설문(2025년 5월)</p>
+    </div>
+   </div>
+   <div class="think"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-think"/></svg><div><b>생각해 봐요</b>오늘 내가 버린 플라스틱은 무엇이었나요? 줄일 수 있는 것을 하나 골라 봐요.</div></div>
+  </article>
+ </div></div>
+
+ <div class="band future" id="e-fut"><div class="wrap">
+  <h2 class="part">미래에는 어떤 문제가 생길까요?</h2>
+  <p class="part-sub">기상청과 OECD의 예측 자료를 바탕으로 정리했어요.</p>
+  <article class="art">
+   <div class="ah"><div><span class="tag">미래 이야기</span><h3>더 뜨거워지는 지구, 더 많아지는 플라스틱</h3></div>
+    <div class="pic"><svg class="scene" viewBox="0 0 320 180" role="img" aria-label="갈림길에서 한쪽은 푸른 지구, 다른 쪽은 붉게 뜨거운 지구로 이어지는 그림">
+     <rect width="320" height="180" rx="18" style="fill:light-dark(#eef8ff,#16273a)"/>
+     <path d="M140 180 L150 120 Q160 96 120 70 L84 46 M180 180 L170 120 Q160 96 200 70 L236 46" stroke="#c7b39b" stroke-width="22" fill="none" stroke-linejoin="round"/>
+     <path d="M150 180 L156 120 Q160 100 128 76 M170 180 L164 120 Q160 100 192 76" stroke="#fff" stroke-width="3" stroke-dasharray="8 8" fill="none"/>
+     <circle cx="60" cy="40" r="28" fill="#2f8fe0"/><path d="M44 30 q10 -12 22 -4 q6 8 -4 12 q-12 4 -18 -8z M60 56 q10 -6 16 2 q-6 8 -16 -2z" fill="#5cc46b"/>
+     <circle cx="262" cy="40" r="28" fill="#e2543e"/><path d="M246 30 q10 -12 22 -4 q6 8 -4 12 q-12 4 -18 -8z M262 56 q10 -6 16 2 q-6 8 -16 -2z" fill="#a8452f"/><path d="M296 18 q4 -6 0 -12 M302 34 q4 -6 0 -12" stroke="#e2543e" stroke-width="3" fill="none" stroke-linecap="round"/>
+     <text x="60" y="94" text-anchor="middle" font-family="Jua" font-size="16" fill="#1170b8">저탄소</text><text x="262" y="94" text-anchor="middle" font-family="Jua" font-size="16" fill="#d4472f">고탄소</text>
+     <use href="#i-p" x="148" y="132" width="24" height="34" style="color:#ffb23e"/>
+    </svg></div>
+   </div>
+   <p class="sum">온실가스를 줄이지 않으면 21세기 후반 우리나라 기온은 지역에 따라 <b>최대 6.7도</b> 오르고, 2060년 세계 플라스틱 쓰레기는 <b>세 배 가까이</b> 늘 수 있어요.</p>
+   <p>환경 문제는 오늘의 원인이 오랜 시간이 지난 뒤에 결과로 나타날 때가 많아요. 그래서 과학자들은 슈퍼컴퓨터로 공기와 바다의 움직임을 계산해 미래 기후를 예측해요. 이때 사람들이 온실가스를 지금처럼 많이 내보내는 경우(<strong>고탄소 시나리오</strong>)와 크게 줄이는 경우(<strong>저탄소 시나리오</strong>)를 나누어 계산해요.</p>
+   <p>기상청 계산에 따르면 21세기 후반(2081~2100년)에 전국의 한 해 평균 기온은 지금보다 2.2~6.7도 오를 수 있어요. 고탄소 시나리오에서는 서울과 경기도가 6.7도로 가장 많이 올라요. 폭염일수는 지역에 따라 한 해에 11.6일에서 96.7일까지 더 늘 수 있어요. 남부 지방에서는 <strong>겨울이 사라지고</strong>, 강원 영서를 뺀 대부분 지역이 아열대 기후가 될 수 있다는 전망도 있어요.</p>
+   <p>플라스틱 쓰레기도 점점 늘어날 것으로 보여요. OECD는 세계가 지금처럼 플라스틱을 쓴다면, 2019년 약 3억 5,300만 톤이던 쓰레기가 2060년 약 10억 1,400만 톤이 될 것이라고 내다봤어요. 재활용되는 것은 5분의 1도 안 되고, 절반쯤은 땅에 묻힐 것으로 예상돼요. 쓰레기의 3분의 2쯤은 포장재처럼 잠깐 쓰고 버리는 물건에서 나와요.</p>
+   <div class="fig">
+    <h4>세계 플라스틱 쓰레기의 양</h4>
+    <p class="unit">단위: 억 톤 · 2060년은 지금처럼 쓸 경우의 예상</p>
+    <div class="hb"><span class="l">2019년</span><span class="t"><i style="--w:27%"></i><b>3.5억 톤</b></span></div>
+    <div class="hb"><span class="l">2060년(예상)</span><span class="t"><i class="g" style="--w:78%;outline:2px dashed var(--a);outline-offset:-2px"></i><b>10.1억 톤</b></span></div>
+    <p class="src">자료: OECD 「Global Plastics Outlook: Policy Scenarios to 2060」(2022년)</p>
+   </div>
+   <h3 style="font-size:28px;margin-top:26px">이런 문제가 생길 수 있어요</h3>
+   <div class="probs">
+    <div><b>더위로 아픈 사람이 늘어요</b><p>더위와 습도를 함께 따진 여름철 온열지수가 지금 26.9도에서 33.2도까지 오를 수 있어요. 밖에서 일하거나 운동하기 어려운 날이 늘어요.</p></div>
+    <div><b>바다 생물이 살 곳을 잃어요</b><p>우리나라 주변 바다 온도가 4.5도 오를 수 있어요. 바다 생물이 살 곳을 잃거나 다른 곳으로 옮겨 가야 해요.</p></div>
+    <div><b>극단적인 날씨가 잦아져요</b><p>폭염, 가뭄, 집중호우 같은 날씨가 더 자주 나타날 수 있어요.</p></div>
+    <div><b>미세플라스틱이 밥상으로 와요</b><p>플라스틱은 부서져 5mm보다 작은 미세플라스틱이 돼요. 물고기와 조개 몸에 쌓였다가 먹이 사슬을 따라 사람에게 돌아올 수 있어요. 플라스틱을 만들고 태울 때 온실가스도 나와서, 두 문제는 서로 이어져 있어요.</p></div>
+   </div>
+   <p class="hope"><b>미래는 우리가 선택해요!</b> 온실가스를 크게 줄이는 저탄소 시나리오를 따르면 기온과 폭염일수가 늘어나는 폭이 훨씬 작아져요. OECD도 여러 나라가 함께 강한 정책을 펼치면 플라스틱 쓰레기를 3분의 1가량 줄이고, 자연으로 새어 나가는 것을 거의 막을 수 있다고 보았어요.</p>
+  </article>
+ </div></div>
+
+ <div class="band" id="e-sci"><div class="wrap">
+  <h2 class="part">과학은 어떻게 도울 수 있을까요?</h2>
+  <p class="part-sub">이런 생각을 해 볼 수 있어요. 여러분의 아이디어를 더해 보세요.</p>
+  <div class="sci">
+   <div><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" style="fill:var(--tint)"/><circle cx="20" cy="18" r="6" fill="#ffc83d"/><rect x="14" y="30" width="28" height="14" rx="2" style="fill:var(--a)" transform="skewX(-12)"/><path d="M34 12v16M30 16l4-4 4 4" stroke="var(--a)" stroke-width="3" fill="none"/></svg><b>깨끗한 에너지</b><p>햇빛과 바람으로 전기를 만들면 화석 연료를 덜 태워 온실가스를 줄일 수 있어요.</p></div>
+   <div><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" style="fill:var(--tint)"/><path d="M24 12h8v5l3 4v20a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3V21l3-4z" style="fill:var(--a)"/><path d="M38 34a8 8 0 1 1-4-7" stroke="#2fa35a" stroke-width="3" fill="none"/></svg><b>새로운 재료와 재활용</b><p>자연에서 잘 분해되는 재료를 만들거나, 더 많이 재활용하는 기술을 개발할 수 있어요.</p></div>
+   <div><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" style="fill:var(--tint)"/><rect x="24" y="10" width="8" height="28" rx="4" fill="#fff" stroke="var(--a)" stroke-width="3"/><circle cx="28" cy="40" r="7" fill="#e2543e"/><rect x="26" y="22" width="4" height="16" fill="#e2543e"/></svg><b>더 정확한 예보</b><p>폭염과 집중호우를 미리 알려 주면 사람들이 피해를 줄일 준비를 할 수 있어요.</p></div>
+  </div>
+  <div class="talk"><b>함께 토의해 봐요</b><ol><li>우리 반에서 일회용 플라스틱을 줄이려면 무엇부터 할 수 있을까요?</li><li>고탄소와 저탄소, 두 길 가운데 어느 쪽으로 가려면 과학이 무엇을 해야 할까요?</li></ol></div>
+ </div></div>
+
+ <div class="band" id="e-word" style="padding-top:0"><div class="wrap">
+  <h2 class="part" style="margin-bottom:16px">낱말 풀이</h2>
+  <div class="words">
+   <div><b>평년</b>최근 30년(1991~2020년)의 평균값. 올해가 보통 해보다 얼마나 더웠는지 비교할 때 써요.</div>
+   <div><b>해수면 온도</b>바다 표면에 있는 물의 온도</div>
+   <div><b>폭염</b>하루 가장 높은 기온이 33도 이상인 매우 심한 더위</div>
+   <div><b>열대야</b>밤사이 가장 낮은 기온이 25도 이상인 무더운 밤</div>
+   <div><b>온실가스</b>지구 밖으로 나가야 할 열을 붙잡아 지구를 덥게 만드는 기체. 이산화탄소가 대표적이에요.</div>
+   <div><b>협약</b>나라와 나라 사이에 문서로 맺는 약속</div>
+   <div><b>산유국</b>석유가 많이 나는 나라</div>
+   <div><b>시나리오</b>미래에 일어날 수 있는 여러 상황을 가정해 세운 예상 줄거리</div>
+   <div><b>아열대 기후</b>여름이 길고 무더우며 겨울이 따뜻한 기후</div>
+   <div><b>미세플라스틱</b>크기가 5mm보다 작은 플라스틱 조각</div>
+  </div>
+ </div></div>
+
+ <div class="band" id="e-quiz" style="padding-top:0"><div class="wrap">
+  <h2 class="part" style="margin-bottom:16px">OX 퀴즈</h2>
+  <div class="quiz">
+   <div class="qz" data-a="O" data-why="2024년, 2025년, 2026년 여름이 가장 더운 여름 1~3위예요."><p>1. 최근 3년의 여름이 관측 이래 가장 더운 여름 1~3위를 모두 차지했다.</p><div class="btns"><button>O</button><button>X</button></div><p class="fb" aria-live="polite"></p></div>
+   <div class="qz" data-a="X" data-why="생산 줄이기를 두고 의견이 갈려 결론을 내지 못했어요. 다음 공식 회의는 2027년 3월이에요."><p>2. 2025년 제네바 회의에서 세계 플라스틱 협약이 완성되었다.</p><div class="btns"><button>O</button><button>X</button></div><p class="fb" aria-live="polite"></p></div>
+   <div class="qz" data-a="O" data-why="미세플라스틱은 5mm보다 작은 플라스틱 조각이에요."><p>3. 미세플라스틱은 크기가 5mm보다 작은 플라스틱 조각이다.</p><div class="btns"><button>O</button><button>X</button></div><p class="fb" aria-live="polite"></p></div>
+  </div>
+  <p class="score" aria-live="polite"></p>
+  <details class="refs"><summary>출처 보기</summary>
+   <h4>기사 1 · 폭염과 열대야</h4><ol>
+    <li>파이낸셜뉴스(2026. 9. 3.), 기상청 「2026년 여름철 기후특성」 보도. <a href="https://www.fnnews.com/news/202609031702500027">링크</a></li>
+    <li>아이뉴스24(2026. 9.), 「올해 여름 잘 견디셨습니까 [지금은 기후위기]」. <a href="https://www.inews24.com/view/2001576">링크</a></li>
+    <li>한국경제(2026. 7. 24.), 기상청 폭염·열대야 53년 분석 보도. <a href="https://www.hankyung.com/article/2026072451177">링크</a></li>
+    <li>경향신문(2026. 7. 24.), 폭염 시작·종료 시기 변화 보도. <a href="https://www.khan.co.kr/article/202607241113011/">링크</a></li>
+    <li>경향신문(2025. 9. 4.), 「가장 뜨겁고 요란했던 2025년 여름」. <a href="https://www.khan.co.kr/article/202509041330001">링크</a></li></ol>
+   <h4>기사 2 · 플라스틱 협약</h4><ol start="6">
+    <li>YTN(2025. 8. 15.), 플라스틱 협약 제네바 회의 결렬 보도. <a href="https://www.ytn.co.kr/_ln/0104_202508151640358930">링크</a></li>
+    <li>더나은미래(2025. 8.), 「플라스틱 협상 또 결렬」. <a href="https://futurechosun.com/archives/128879">링크</a></li>
+    <li>뉴닉(2025. 8.), 「플라스틱 협약 논의 재개한 유엔」. <a href="https://newneek.co/@newneek/article/34632">링크</a></li>
+    <li>유엔환경계획(UNEP), 플라스틱 오염 정부간협상위원회(INC) 안내. <a href="https://www.unep.org/es/about-un-environment/inc-plastic-pollution">링크</a></li>
+    <li>비건뉴스(2026. 7.), 「국제 플라스틱 협약 논의 재개, 생산 감축 쟁점 남아」. <a href="https://www.vegannews.co.kr/news/article.html?no=383711">링크</a></li></ol>
+   <h4>기사 3 · 교실 속 플라스틱</h4><ol start="11">
+    <li>그린피스 서울사무소(2025. 9. 30.), 어린이·청소년 플라스틱 조사 보도자료. <a href="https://www.greenpeace.org/korea/press/35464/presslease-plkok2025/">링크</a></li>
+    <li>더나은미래(2025. 5.), 어린이·청소년 1074명 설문 보도. <a href="https://futurechosun.com/?p=124193">링크</a></li></ol>
+   <h4>미래 이야기 · 미래의 기후와 플라스틱</h4><ol start="13">
+    <li>기상청 보도자료(2022. 12. 29.), 「온실가스 감축 없으면, 21세기 말 우리나라 남부지방 겨울이 사라진다」(기상청 누리집)</li>
+    <li>머니투데이(2026. 6. 16.), 「2100년엔 전국 대부분이 ‘아열대 기후’ 전망」. <a href="https://www.mt.co.kr/article/2026061610311279568">링크</a></li>
+    <li>아이뉴스24, 「미래 ‘열스트레스’ 어디까지 [지금은 기후위기]」. <a href="https://www.inews24.com/view/1992481">링크</a></li>
+    <li>기상청 보도자료(2022. 8. 30.), 21세기 후반 한반도 해수면 온도 4.5℃ 상승 전망(기상청 누리집)</li>
+    <li>IEMA(2022. 6.), “Global plastic waste to almost treble by 2060”. <a href="https://www.iema.net/articles/global-plastic-waste-to-almost-treble-by-2060-forecasts-suggest">링크</a></li>
+    <li>letsrecycle.com(2022. 6.), “Plastic production to triple by 2060, says OECD”. <a href="https://www.letsrecycle.com/news/plastic-production-to-triple-by-2060-says-oecd">링크</a></li>
+    <li>Resource(2022. 6. 6.), OECD 보고서 소개 기사. <a href="https://resourcemedia.eco/article/global-production-plastic-waste-set-triple-2060-says-oecd-report">링크</a></li>
+    <li>경북매일(2023. 3. 27.), 저탄소·고탄소 시나리오 비교 보도. <a href="https://www.kbmaeil.com/article/202303270358212">링크</a></li></ol>
+  </details>
+ </div></div>
+</section>
+
+<!-- ===================== ③ AI 범죄 ===================== -->
+<section data-view="ai-crime" hidden>
+ <div class="band thero"><div class="wrap th">
+  <div>
+   <div class="num">미래 사회 문제 탐구 ③</div>
+   <h1>AI 기술 범죄 악용</h1>
+   <p class="q">인공지능이 범죄에 쓰이면 진짜와 가짜를 어떻게 구별할 수 있을까요?</p>
+   <ul class="glance">
+    <li data-n="1">딥페이크 범죄로 붙잡힌 사람 10명 중 6명은 10대였어요.</li>
+    <li data-n="2">AI로 가족 목소리를 흉내 내 돈을 빼앗으려는 사기가 늘고 있어요.</li>
+    <li data-n="3">2026년 1월부터 AI로 만든 사진·영상에는 ‘표시’를 해야 해요.</li>
+   </ul>
+  </div>
+  <div><svg class="scene" viewBox="0 0 320 170" role="img" aria-label="똑같아 보이는 두 휴대전화 화면 속 얼굴 가운데 하나에 깨진 무늬가 있고, 돋보기로 살펴보는 그림"><use href="#fakeface"/></svg>
+   <p style="font-size:15px;color:var(--soft);margin:8px 0 0;text-align:center">똑같아 보여도, 하나는 AI가 만든 가짜일 수 있어요.</p></div>
+ </div></div>
+ <nav class="jump" aria-label="이 화면 바로 가기"><div class="wrap">
+  <button data-jump="a-a1">기사 1 · 딥페이크</button><button data-jump="a-a2">기사 2 · 가짜 목소리</button><button data-jump="a-a3">기사 3 · AI 기본법</button><button data-jump="a-fut">미래 이야기</button><button data-jump="a-sci">과학으로 해결하기</button><button data-jump="a-word">낱말 풀이</button><button data-jump="a-quiz">OX 퀴즈</button>
+ </div></nav>
+
+ <div class="band"><div class="wrap">
+  <h2 class="part">지금 어떤 일이 일어나고 있을까요?</h2>
+  <p class="part-sub">최근 뉴스와 정부 조사 자료를 쉽게 정리한 기사 3편이에요.</p>
+
+  <article class="art" id="a-a1">
+   <div class="ah">
+    <div><span class="tag">기사 1 · 딥페이크</span><h3>“궁금해서 해 봤어요”는 통하지 않아요! 점점 어려지는 AI 합성 범죄</h3><div class="date">2026년 7월 보도 자료</div></div>
+    <div class="pic"><svg class="scene" viewBox="0 0 320 180" role="img" aria-label="사진 속 얼굴을 다른 얼굴에 몰래 붙이려는 손과 금지 표시 그림">
+     <rect width="320" height="180" rx="18" style="fill:light-dark(#f3f2ff,#1d1b36)"/>
+     <rect x="26" y="34" width="90" height="112" rx="10" fill="#fff" stroke="#c8c6ee" stroke-width="3"/><circle cx="71" cy="80" r="22" fill="#ffd7b8"/><path d="M49 76 a22 22 0 0 1 44 -2 q-22 -9 -44 2z" fill="#3a2a22"/><path d="M40 140 q31 -38 62 0z" fill="#6aa9e8"/><circle cx="64" cy="81" r="2.4" fill="#1c2230"/><circle cx="78" cy="81" r="2.4" fill="#1c2230"/><path d="M65 91 q6 4 12 0" stroke="#1c2230" stroke-width="2" fill="none"/>
+     <path d="M124 90 h50" stroke="#4b45d1" stroke-width="4" stroke-dasharray="6 6"/><path d="M170 80 l12 10 l-12 10" stroke="#4b45d1" stroke-width="4" fill="none"/>
+     <rect x="194" y="34" width="90" height="112" rx="10" fill="#fff" stroke="#c8c6ee" stroke-width="3"/><circle cx="239" cy="80" r="22" fill="#ffd7b8" stroke="#ff3d7f" stroke-width="3" stroke-dasharray="5 4"/><path d="M208 140 q31 -38 62 0z" fill="#9aa3b5"/>
+     <circle cx="252" cy="44" r="26" fill="#e2543e" opacity=".95"/><path d="M234 62 l36 -36" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="252" cy="44" r="20" fill="none" stroke="#fff" stroke-width="5"/>
+    </svg></div>
+   </div>
+   <p class="sum">딥페이크 영상 범죄로 붙잡힌 사람의 <b>61.8%가 10대</b>였어요. 장난이라도 친구에게 큰 상처를 주는 <b>폭력</b>이에요.</p>
+   <p><strong>딥페이크</strong>는 인공지능(AI)으로 다른 사람의 얼굴이나 몸을 합성해 진짜처럼 만든 가짜 사진이나 영상이에요. 그런데 이런 범죄를 저지르는 사람의 나이가 점점 어려지고 있어요.</p>
+   <p>경찰청에 따르면 2024년 11월부터 2025년 10월까지 딥페이크 영상 성범죄로 붙잡힌 1,449명 가운데 895명(61.8%)이 10대였어요. 많은 청소년이 친구에게 방법을 배웠다거나, 호기심에 장난삼아 해 봤다고 말했어요.</p>
+   <p>초등학생도 예외가 아니에요. 초등학교 4학년부터 고등학교 3학년까지 9,296명에게 물었더니, AI로 글이나 사진, 영상을 합성해 퍼뜨린 적이 있다고 답한 비율이 <strong>초등학생 3.2%</strong>로 중학생(1.3%)과 고등학생(2.3%)보다 높았어요.</p>
+   <p>이제는 프로그래밍을 몰라도 사진만 넣으면 합성물을 만들 수 있어요. 하지만 <strong>친구의 얼굴을 허락 없이 합성해 퍼뜨리는 일은 장난이어도 폭력</strong>이에요. 나이가 어려도 학교폭력이나 법에 따라 처벌받을 수 있어요. 그래서 초등학교 때부터 AI 윤리 교육을 더 많이 해야 한다는 목소리가 커지고 있어요.</p>
+   <div class="two">
+    <div class="fig">
+     <h4>붙잡힌 사람 10명 가운데</h4>
+     <p class="unit">사람 그림 1개 = 1명 · 61.8%를 반올림</p>
+     <div class="picto" data-p="i-p,6,a;i-p,4,g"><span class="v">10대 6명</span></div>
+     <p class="src">자료: 경찰청 딥페이크 집중 단속 결과(언론 보도)</p>
+    </div>
+    <div class="fig">
+     <h4>“AI로 합성해 퍼뜨린 적이 있다”</h4>
+     <p class="unit">단위: % · 9,296명 응답</p>
+     <div class="hb"><span class="l">초등학생</span><span class="t"><i style="--w:72%"></i><b>3.2%</b></span></div>
+     <div class="hb"><span class="l">중학생</span><span class="t"><i class="g" style="--w:29%"></i><b>1.3%</b></span></div>
+     <div class="hb"><span class="l">고등학생</span><span class="t"><i class="g" style="--w:52%"></i><b>2.3%</b></span></div>
+     <p class="src">자료: 「2025년 사이버폭력 실태조사」</p>
+    </div>
+   </div>
+   <div class="think"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-think"/></svg><div><b>생각해 봐요</b>친구가 “재미로” 다른 친구 얼굴을 합성해 보자고 하면, 뭐라고 말할까요?</div></div>
+  </article>
+
+  <article class="art" id="a-a2">
+   <div class="ah">
+    <div><span class="tag">기사 2 · 딥보이스</span><h3>“엄마, 나 큰일 났어”… 그 목소리, AI가 만든 가짜일 수 있어요</h3><div class="date">2026년 9월 보도 자료</div></div>
+    <div class="pic"><svg class="scene" viewBox="0 0 320 180" role="img" aria-label="울리는 휴대전화에서 나오는 목소리 뒤에 로봇이 숨어 있는 그림">
+     <rect width="320" height="180" rx="18" style="fill:light-dark(#f3f2ff,#1d1b36)"/>
+     <rect x="40" y="22" width="80" height="140" rx="14" fill="#2b2f45"/><rect x="46" y="34" width="68" height="112" rx="6" fill="#dfe8ff"/>
+     <circle cx="80" cy="74" r="16" fill="#4b45d1"/><path d="M73 68 q7 -6 14 0 l-2 10 h-10z" fill="#fff"/><text x="80" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2f45">엄마</text>
+     <rect x="58" y="120" width="44" height="18" rx="9" fill="#2fa35a"/>
+     <g stroke="#4b45d1" stroke-width="4" fill="none" stroke-linecap="round"><path d="M132 70 q10 20 0 40"/><path d="M146 60 q16 30 0 60"/><path d="M160 50 q22 40 0 80"/></g>
+     <rect x="172" y="28" width="140" height="44" rx="18" fill="#fff" stroke="#4b45d1" stroke-width="2.5"/><text x="242" y="56" text-anchor="middle" font-family="Jua" font-size="14" fill="#2b2f45">엄마, 나 큰일 났어!</text>
+     <rect x="214" y="98" width="56" height="44" rx="12" fill="#4b45d1"/><circle cx="230" cy="118" r="6" fill="#fff"/><circle cx="254" cy="118" r="6" fill="#fff"/><circle cx="230" cy="118" r="2.5" fill="#ff3d7f"/><circle cx="254" cy="118" r="2.5" fill="#ff3d7f"/><path d="M242 98v-10" stroke="#4b45d1" stroke-width="3"/><circle cx="242" cy="86" r="4" fill="#ffc83d"/><rect x="232" y="130" width="20" height="4" rx="2" fill="#fff"/>
+     <text x="242" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#4b45d1">사실은 AI 목소리</text>
+    </svg></div>
+   </div>
+   <p class="sum">AI로 가족 목소리를 흉내 내는 <b>딥보이스</b> 사기가 늘고 있어요. 2025년 보이스피싱 피해는 <b>약 1조 2천억 원</b>으로 가장 많았어요.</p>
+   <p>2025년 보이스피싱 피해액은 약 1조 2천억 원으로 역대 가장 많았어요. 최근에는 AI로 자녀의 목소리를 꾸며 “납치됐다”며 부모를 겁준 뒤 돈을 보내라고 하는 수법까지 나타났어요. 모르는 번호 전화에 “여보세요”라고 답한 <strong>몇 초짜리 목소리만으로도</strong> AI가 그 사람의 목소리와 말투를 흉내 낼 수 있다는 분석도 있어요.</p>
+   <p>그래서 금융위원회와 금융감독원은 2026년 2월 발표한 ‘보이스피싱 피해 예방 10계명’에 <strong>가족의 목소리도 AI로 조작됐을 수 있다</strong>고 의심하라는 내용을 넣었어요.</p>
+   <p>통신 회사들은 ‘AI로 AI를 잡는’ 기술을 내놓고 있어요. AI가 만든 목소리에는 사람 귀에는 들리지 않는 소리의 흔적이 남는데, 탐지 AI가 이 흔적을 찾아내는 방식이에요. 하지만 범죄 기술이 발전하면 탐지 기술도 계속 따라 발전해야 하는 <strong>‘창과 방패’의 싸움</strong>이 이어질 거예요.</p>
+   <div class="fig">
+    <h4>딥보이스 사기는 이렇게 이루어져요</h4>
+    <div class="steps">
+     <div><span>1</span><b>목소리 모으기</b>전화나 누리 소통망(SNS) 영상에서 몇 초 분량의 목소리를 얻어요.</div>
+     <div><span>2</span><b>목소리 흉내 내기</b>AI가 그 사람의 목소리와 말투를 흉내 낸 가짜 목소리를 만들어요.</div>
+     <div><span>3</span><b>가족인 척 전화하기</b>급한 일이 생긴 것처럼 꾸며 겁을 주고 돈을 보내라고 해요.</div>
+    </div>
+    <style>.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.steps div{background:var(--bg);border-radius:16px;padding:14px;font-size:16px;position:relative}.steps span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--a);color:var(--bg);font-family:Jua;font-size:20px;margin-bottom:6px}.steps b{display:block;font-family:Jua;font-weight:400;font-size:20px}@media(max-width:640px){.steps{grid-template-columns:1fr}}</style>
+   </div>
+   <div class="fig" style="background:var(--tint)">
+    <h4>우리 가족을 지키는 두 가지 약속</h4>
+    <div class="two" style="margin-top:8px">
+     <div style="background:var(--paper);border-radius:16px;padding:14px 16px"><b class="jua" style="font-size:20px;color:var(--a)">① 끊고 다시 걸기</b><p style="margin:4px 0 0;font-size:16px">돈을 보내 달라는 급한 전화는 일단 끊고, 가족에게 직접 다시 걸어 확인해요.</p></div>
+     <div style="background:var(--paper);border-radius:16px;padding:14px 16px"><b class="jua" style="font-size:20px;color:var(--a)">② 가족 확인 질문 정하기</b><p style="margin:4px 0 0;font-size:16px">우리 가족끼리만 아는 확인용 질문을 미리 정해 두어요.</p></div>
+    </div>
+   </div>
+   <div class="think"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-think"/></svg><div><b>생각해 봐요</b>우리 가족만 아는 확인 질문을 만든다면 어떤 질문이 좋을까요? (실제 답은 적지 말아요!)</div></div>
+  </article>
+
+  <article class="art" id="a-a3">
+   <div class="ah">
+    <div><span class="tag">기사 3 · AI 기본법</span><h3>AI가 만든 사진·영상에는 ‘표시’를 해야 해요</h3><div class="date">2026년 1월 22일 시행</div></div>
+    <div class="pic"><svg class="scene" viewBox="0 0 320 180" role="img" aria-label="영상 화면 위쪽에 ‘AI로 만든 영상입니다’라는 표시가 붙어 있는 그림">
+     <rect width="320" height="180" rx="18" style="fill:light-dark(#f3f2ff,#1d1b36)"/>
+     <rect x="40" y="22" width="240" height="140" rx="14" fill="#2b2f45"/><rect x="50" y="32" width="220" height="104" rx="6" fill="#bcd6ff"/>
+     <circle cx="160" cy="76" r="22" fill="#ffd7b8"/><path d="M138 72 a22 22 0 0 1 44 -2 q-22 -9 -44 2z" fill="#3a2a22"/><path d="M126 136 q34 -42 68 0z" fill="#4b45d1"/>
+     <rect x="60" y="40" width="132" height="24" rx="12" fill="#ffc83d"/><text x="126" y="57" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2230">AI로 만든 영상입니다</text>
+     <path d="M60 148 h200" stroke="#555b78" stroke-width="5" stroke-linecap="round"/><path d="M60 148 h80" stroke="#ff3d7f" stroke-width="5" stroke-linecap="round"/><circle cx="140" cy="148" r="6" fill="#fff"/>
+     <g opacity=".35" fill="#fff"><text x="236" y="128" font-size="10">AI</text><text x="210" y="112" font-size="10">AI</text><text x="246" y="100" font-size="10">AI</text></g>
+    </svg></div>
+   </div>
+   <p class="sum">2026년 1월 22일부터 <b>‘AI 기본법’</b>이 시행됐어요. AI로 만든 결과물에는 <b>AI가 만들었다는 표시</b>를 해야 해요.</p>
+   <p>이 법의 정식 이름은 ‘인공지능 발전과 신뢰 기반 조성 등에 관한 기본법’이에요. 2024년 12월 국회를 통과한 뒤 1년 동안 준비했어요. AI 산업은 키우면서도, 사람에게 해가 될 수 있는 부분에는 <strong>최소한의 안전장치</strong>를 두자는 것이 법을 만든 까닭이에요.</p>
+   <p>법에 따라 AI 서비스를 제공하는 회사는 AI로 만든 글·그림·영상에 AI 생성물이라는 사실을 표시해야 해요. 특히 실제 사람이나 장면처럼 보이게 만든 <strong>딥페이크는 누구나 분명히 알아볼 수 있게</strong> 표시해야 해요. 지키지 않으면 바로잡으라는 명령을 받고, 그래도 따르지 않으면 최대 3,000만 원의 과태료를 낼 수 있어요. 다만 정부는 처음에는 혼란을 줄이려고 최소 1년 동안 과태료를 매기지 않는 기간(계도 기간)을 두었어요.</p>
+   <p>아쉬운 점도 있어요. 표시할 의무가 서비스를 만든 회사에만 있어서, 이용자가 표시를 지우거나 다른 곳으로 퍼 나르다 표시가 사라지면 막기 어렵다는 거예요. 한편 검찰과 경찰은 6월 3일 지방선거를 앞두고, AI로 만든 가짜 뉴스를 중대한 범죄로 보고 엄하게 처벌하겠다고 밝혔어요.</p>
+   <div class="fig">
+    <h4>AI로 만든 결과물, 이렇게 표시해요</h4>
+    <div class="two">
+     <div style="background:var(--bg);border-radius:16px;padding:14px 16px"><span style="display:inline-block;background:#ffc83d;color:#1c2230;font-weight:700;border-radius:99px;padding:2px 12px;font-size:15px">AI로 만든 영상입니다</span><b class="jua" style="display:block;font-size:20px;margin-top:8px">눈에 보이는 표시</b><p style="margin:2px 0 0;font-size:16px">화면에 글자를 넣어 누구나 바로 알아볼 수 있게 해요. 딥페이크에는 이렇게 분명한 표시가 필요해요.</p></div>
+     <div style="background:var(--bg);border-radius:16px;padding:14px 16px"><span style="display:inline-block;border:2px dashed var(--soft);color:var(--soft);font-weight:700;border-radius:99px;padding:0 12px;font-size:15px">기계만 읽는 표시</span><b class="jua" style="display:block;font-size:20px;margin-top:8px">눈에 보이지 않는 표시</b><p style="margin:2px 0 0;font-size:16px">워터마크처럼 사람 눈에는 잘 안 보이지만 기계가 읽을 수 있는 정보를 파일 안에 넣어요.</p></div>
+    </div>
+    <p class="src">그림은 이해를 돕기 위한 예시예요. 자료: AI 기본법 관련 보도</p>
+   </div>
+   <div class="think"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-think"/></svg><div><b>생각해 봐요</b>누군가 표시를 지우고 퍼 나르는 것을 막으려면, 어떤 규칙이나 기술이 더 필요할까요?</div></div>
+  </article>
+ </div></div>
+
+ <div class="band future" id="a-fut"><div class="wrap">
+  <h2 class="part">미래에는 어떤 문제가 생길까요?</h2>
+  <p class="part-sub">국제 보고서와 언론 보도를 바탕으로 정리했어요.</p>
+  <article class="art">
+   <div class="ah"><div><span class="tag">미래 이야기</span><h3>진짜와 가짜를 구별하기 어려운 미래</h3></div>
+    <div class="pic"><svg class="scene" viewBox="0 0 320 180" role="img" aria-label="‘범죄 기술’이라고 적힌 창과 ‘탐지 기술’이라고 적힌 방패가 맞서는 그림">
+     <rect width="320" height="180" rx="18" style="fill:light-dark(#f3f2ff,#1d1b36)"/>
+     <g transform="rotate(-20 110 100)"><rect x="20" y="96" width="150" height="8" rx="4" fill="#9a6644"/><path d="M170 86 l34 14 l-34 14z" fill="#e2543e"/></g>
+     <text x="80" y="150" text-anchor="middle" font-family="Jua" font-size="18" fill="#d4472f">범죄 기술</text>
+     <path d="M234 34 q34 10 54 0 v52 q0 40 -54 64 q-54 -24 -54 -64 v-52 q20 10 54 0z" fill="#4b45d1"/><path d="M234 48 q24 7 40 0 v38 q0 30 -40 48 q-40 -18 -40 -48 v-38 q16 7 40 0z" fill="#7d78ff"/>
+     <circle cx="230" cy="90" r="14" fill="none" stroke="#fff" stroke-width="4"/><path d="M240 100l10 10" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+     <text x="234" y="172" text-anchor="middle" font-family="Jua" font-size="18" fill="#4b45d1">탐지 기술</text>
+    </svg></div>
+   </div>
+   <p class="sum">AI가 진짜와 똑같은 가짜를 만들 수 있게 되면, 우리가 믿어 온 <b>사진·영상·목소리</b>를 쉽게 믿을 수 없게 돼요.</p>
+   <p>예전에는 전문가가 오래 걸려야 만들던 합성 사진과 영상을, 이제는 스마트폰으로도 쉽게 만들 수 있어요. 짧은 목소리만 있으면 그 사람처럼 말하는 가짜 목소리도 만들 수 있어요. 이런 기술은 세상을 떠난 독립운동가의 얼굴과 목소리를 되살리거나 영화를 만드는 <strong>좋은 일</strong>에도 쓰여요. 하지만 나쁜 마음을 먹은 사람에게는 손쉬운 범죄 도구가 될 수 있어요.</p>
+   <h3 style="font-size:28px;margin-top:22px">이런 문제가 생길 수 있어요</h3>
+   <div class="probs">
+    <div><b>‘믿음’이 무너져요</b><p>뉴스 영상도, 가족의 전화 목소리도 쉽게 믿을 수 없게 돼요. 반대로 잘못한 사람이 진짜 증거를 보고 “AI로 만든 가짜”라고 우기며 책임을 피하려 할 수도 있어요.</p></div>
+    <div><b>사회가 흔들려요</b><p>세계경제포럼(WEF)의 2026년 ‘세계 위험 보고서’에서 잘못된 정보와 허위 정보는 앞으로 2년 동안의 위험 2위, AI가 가져올 나쁜 영향은 10년 동안의 위험 5위였어요. 선거 때 가짜 영상이 퍼지면 사람들이 잘못된 정보를 믿고 투표할 수도 있어요.</p></div>
+    <div><b>범죄가 더 똑똑해져요</b><p>AI를 쓰면 한 사람이 수많은 사람에게 저마다 맞춘 사기 문자나 전화를 한꺼번에 보낼 수 있어요. 우리가 SNS에 올린 사진, 영상, 목소리가 범죄의 재료가 될 수도 있어요.</p></div>
+    <div><b>몰래 찍기도 쉬워져요</b><p>겉으로는 보통 안경처럼 보이는 AI 안경으로 다른 사람을 몰래 촬영하는 일도 생겼어요. 범죄자가 다른 나라의 컴퓨터(서버)를 거치면 수사하기도 어려워요.</p></div>
+   </div>
+   <p class="hope"><b>과학 기술은 범죄를 막는 데에도 쓰여요.</b> 가짜 목소리와 영상을 찾아내는 탐지 AI가 개발되고, AI로 만든 것에 표시를 하도록 하는 법도 생겼어요. 하지만 탐지 기술이 발전하면 범죄 기술도 그것을 피하는 쪽으로 발전해요. 그래서 과학 기술과 법, 그리고 우리 한 사람 한 사람이 각자 어떤 역할을 해야 할지 함께 생각해야 해요.</p>
+  </article>
+ </div></div>
+
+ <div class="band" id="a-sci"><div class="wrap">
+  <h2 class="part">과학은 어떻게 도울 수 있을까요?</h2>
+  <p class="part-sub">이런 생각을 해 볼 수 있어요. 여러분의 아이디어를 더해 보세요.</p>
+  <div class="sci">
+   <div><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" style="fill:var(--tint)"/><circle cx="25" cy="25" r="10" fill="none" stroke="var(--a)" stroke-width="4"/><path d="M32 32l9 9" stroke="var(--a)" stroke-width="5" stroke-linecap="round"/></svg><b>가짜를 찾는 탐지 AI</b><p>사람 귀와 눈으로는 알아채기 어려운 합성의 흔적을 AI가 찾아낼 수 있어요.</p></div>
+   <div><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" style="fill:var(--tint)"/><rect x="14" y="16" width="28" height="22" rx="3" style="fill:var(--a)"/><rect x="18" y="20" width="14" height="6" rx="3" fill="#ffc83d"/></svg><b>지워지지 않는 표시</b><p>복사하거나 고쳐도 남아 있는 워터마크를 만들면 출처를 확인하기 쉬워져요.</p></div>
+   <div><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" style="fill:var(--tint)"/><use href="#i-p" x="18" y="12" width="20" height="28" style="color:var(--a)"/><path d="M14 44h28" stroke="var(--a)" stroke-width="4" stroke-linecap="round"/></svg><b>나의 역할</b><p>퍼 나르기 전에 출처를 확인하고, 다른 사람의 사진을 허락 없이 쓰지 않아요.</p></div>
+  </div>
+  <div class="talk"><b>함께 토의해 봐요</b><ol><li>진짜와 가짜를 구별하기 위해 과학 기술, 법, 나는 각각 무엇을 할 수 있을까요?</li><li>AI의 좋은 쓰임과 나쁜 쓰임을 하나씩 떠올려 보고, 둘을 가르는 기준을 정해 봐요.</li></ol></div>
+ </div></div>
+
+ <div class="band" id="a-word" style="padding-top:0"><div class="wrap">
+  <h2 class="part" style="margin-bottom:16px">낱말 풀이</h2>
+  <div class="words">
+   <div><b>인공지능(AI)</b>사람처럼 배우고 판단하도록 만든 컴퓨터 기술</div>
+   <div><b>딥페이크</b>AI 기술(딥러닝)과 가짜(페이크)를 합친 말. AI로 진짜처럼 만든 가짜 사진이나 영상</div>
+   <div><b>피의자</b>범죄를 저질렀다고 의심받아 수사를 받는 사람</div>
+   <div><b>합성</b>여러 사진이나 소리를 합쳐 하나로 만드는 것</div>
+   <div><b>보이스피싱</b>전화로 다른 사람인 척 속여 돈이나 개인 정보를 빼앗는 범죄</div>
+   <div><b>딥보이스</b>AI로 특정한 사람의 목소리를 흉내 내어 만든 가짜 목소리</div>
+   <div><b>과태료</b>법에서 정한 의무를 지키지 않았을 때 내야 하는 돈</div>
+   <div><b>계도 기간</b>새 규칙을 바로 처벌하지 않고, 먼저 알리고 안내하는 기간</div>
+   <div><b>워터마크</b>사진이나 영상에 넣는 표시. 보이게 넣기도 하고, 기계만 읽게 숨겨 넣기도 해요.</div>
+   <div><b>허위 정보</b>사실이 아닌데 사실처럼 꾸민 정보</div>
+  </div>
+ </div></div>
+
+ <div class="band" id="a-quiz" style="padding-top:0"><div class="wrap">
+  <h2 class="part" style="margin-bottom:16px">OX 퀴즈</h2>
+  <div class="quiz">
+   <div class="qz" data-a="O" data-why="AI 기본법에 따라 딥페이크에는 누구나 분명히 알아볼 수 있는 표시를 해야 해요."><p>1. AI 기본법에 따라 딥페이크에는 누구나 알아볼 수 있게 표시를 해야 한다.</p><div class="btns"><button>O</button><button>X</button></div><p class="fb" aria-live="polite"></p></div>
+   <div class="qz" data-a="X" data-why="허락 없는 합성은 장난이어도 폭력이고, 나이가 어려도 학교폭력이나 법에 따라 처벌받을 수 있어요."><p>2. 친구 얼굴을 장난으로 합성해 퍼뜨린 것은 처벌받지 않는다.</p><div class="btns"><button>O</button><button>X</button></div><p class="fb" aria-live="polite"></p></div>
+   <div class="qz" data-a="O" data-why="일단 끊고 가족에게 직접 다시 걸어 확인하는 것이 안전해요."><p>3. 가족 목소리로 돈을 보내 달라는 급한 전화가 오면, 끊고 직접 다시 걸어 확인한다.</p><div class="btns"><button>O</button><button>X</button></div><p class="fb" aria-live="polite"></p></div>
+  </div>
+  <p class="score" aria-live="polite"></p>
+  <details class="refs"><summary>출처 보기</summary>
+   <h4>기사 1 · 어려지는 AI 합성 범죄</h4><ol>
+    <li>머니투데이(2026. 7. 7.), [2026 u클린] 딥페이크 범죄 저연령화 기사. <a href="https://www.mt.co.kr/article/2026070618301274553">링크</a></li>
+    <li>머니투데이(2026. 7. 6.), [2026 u클린] 더 어려지는 딥페이크 범죄 연령대 기사. <a href="https://www.mt.co.kr/article/2026070123132832713">링크</a></li>
+    <li>머니투데이(2026. 7. 19.), 「“딥페이크, 장난한 거에요”…미성년자도 아청법·학폭에 해당」. <a href="https://www.mt.co.kr/tech/2026/07/19/2026071614451142125">링크</a></li></ol>
+   <h4>기사 2 · 딥보이스 보이스피싱</h4><ol start="4">
+    <li>딜사이트(2026. 9. 25.), 「“목소리도 못 믿는다”…AI 보이스피싱에 통신사도 ‘진땀’」. <a href="https://dealsite.co.kr/articles/169548">링크</a></li>
+    <li>노컷뉴스, 「사람은 못 듣는 딥보이스 흔적, AI가 잡아낸다」. <a href="https://www.nocutnews.co.kr/issue/plan/37599?c=35706">링크</a></li>
+    <li>다음 뉴스(2026. 5. 17.), 「사람 목소리를 훔쳐가는 AI 보이스피싱」. <a href="https://v.daum.net/v/20260517092013974">링크</a></li>
+    <li>매일신문(2026. 9. 24.), AI 보이스피싱 대응 보도. <a href="https://www.imaeil.com/page/view/2026092412183769378">링크</a></li></ol>
+   <h4>기사 3 · AI 기본법</h4><ol start="8">
+    <li>KB Think, 「AI 기본법 시행ㅣAI 산업에 어떤 변화가 있을지 살펴봐요」. <a href="https://kbthink.com/life/daily/ai-basic-act.html">링크</a></li>
+    <li>플로우 블로그(2026. 6.), AI 기본법 안내. <a href="https://platform.flow.team/blog/korea-ai-basic-law-2026-guide-for-workers">링크</a></li>
+    <li>위키독스(2026. 8.), 「AI로 만든 이미지, 블로그에 올릴 때 표시해야 하나?」. <a href="https://wikidocs.net/blog/@openwiki/28121/">링크</a></li>
+    <li>헤럴드경제(2026. 1. 21.), 「세계 첫 AI 기본법 시행 ‘AI 동영상 워터마크 필수’」. <a href="https://www.heraldk.com/article/2026012118293709444">링크</a></li>
+    <li>뉴시스(2026. 1. 10.), 「“AI기본법 워터마크 의무 있지만…딥페이크 피해자 보호 보완 필요”」. <a href="https://mobile.newsis.com/view/NISX20260109_0003471698">링크</a></li>
+    <li>OECD.AI 사건 기록(2026. 2. 26.), 지방선거 앞 AI 가짜뉴스 대응 보도 모음. <a href="https://oecd.ai/en/incidents/2026-02-26-1db5">링크</a></li></ol>
+   <h4>미래 이야기 · 진짜와 가짜를 구별하기 어려운 미래</h4><ol start="14">
+    <li>뉴시스(2026. 1. 14.), WEF 「세계 위험 보고서」 보도. <a href="https://www.newsis.com/view/NISX20260114_0003477334">링크</a></li>
+    <li>파이낸셜뉴스(2026. 8. 15.), ‘AI 날개 단 범죄’ 기획 기사. <a href="https://www.fnnews.com/news/202608150700528053">링크</a></li>
+    <li>파이낸셜뉴스(2026. 4. 29.), 「몇초면 사진 합성·목소리 조작… 범죄 수단 된 딥페이크 기술」. <a href="https://www.fnnews.com/news/202604291824576993">링크</a></li>
+    <li>경인일보, 초록우산 아동권리 옹호단 어린이 기고. <a href="https://www.kyeongin.com/article/1718683">링크</a></li></ol>
+  </details>
+ </div></div>
+</section>
+</main>
+
+<style>
+footer{background:var(--ink);color:var(--bg);font-size:15px}
+footer p{margin:0 0 8px;max-width:60em}footer a{color:var(--yel)}
+.picto .a{color:var(--a)}.picto .g{color:light-dark(#c9ced8,#4a5060)}.picto .y{color:#f0a500}.picto .o{color:#ffb23e}.picto .s{color:#7c869c}.picto .sun{color:#ff8a1e}.picto .moon{color:light-dark(#4a5a9a,#ffe07a)}
+.grid100 .blue{color:#1b8fd6}.grid100 .lblue{color:#7fc8f8}.grid100 .s{color:#b9c2d0}
+</style>
+<footer class="band"><div class="wrap">
+ <p><b>관련 성취기준</b> [6과16-01] 미래 사회에 일어날 수 있는 문제를 조사하고, 문제를 해결하는 데 과학이 기여할 수 있는 방법을 토의할 수 있다.</p>
+ <p>이 누리집의 기사는 실제 언론 보도와 정부·연구 기관의 공식 자료를 바탕으로 초등학생이 읽기 쉽게 다시 쓴 것이에요. 원래 기사와 자료는 각 주제 화면 아래 ‘출처 보기’에서 확인할 수 있어요. 그림은 이해를 돕기 위해 새로 그린 것으로, 실제 장면이 아니에요.</p>
+ <p>바탕 자료: <a href="https://xjunmin.github.io/-/#home">미래 사회 문제 탐구 누리집</a> · 자료 기준일 2026년 11월</p>
+</div></footer>
+
+<script>
+{
+ const views=["home","birth","environment","ai-crime"];
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function show(){
+  const h=location.hash.replace("#","");const v=views.includes(h)?h:"home";
+  document.querySelectorAll("[data-view]").forEach(el=>{el.hidden=el.dataset.view!==v});
+  document.querySelectorAll(".tabs a").forEach(a=>{a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
+  scrollTo(0,0);
+ }
+ addEventListener("hashchange",show);
+ document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-jump]");
+  if(b){const t=document.getElementById(b.dataset.jump);if(t)t.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});return}
+  const q=e.target.closest(".qz button");
+  if(q){
+   const box=q.closest(".qz"),ok=q.textContent.trim()===box.dataset.a;
+   box.querySelectorAll("button").forEach(x=>{x.setAttribute("aria-pressed","false");x.classList.remove("ok","no")});
+   q.setAttribute("aria-pressed","true");q.classList.add(ok?"ok":"no");
+   box.dataset.done=ok?"1":"0";
+   box.querySelector(".fb").textContent=(ok?"정답이에요! ":"아쉬워요. 정답은 "+box.dataset.a+"예요. ")+box.dataset.why;
+   const all=[...box.parentNode.querySelectorAll(".qz")],done=all.filter(x=>x.dataset.done);
+   if(done.length===all.length){box.parentNode.nextElementSibling.textContent=all.length+"문제 가운데 "+done.filter(x=>x.dataset.done==="1").length+"문제를 맞혔어요!"}
+  }
+ });
+ /* 그림 그래프: data-p="아이콘,개수,색이름;..." */
+ document.querySelectorAll("[data-p]").forEach(box=>{
+  const v=box.querySelector(".v");let html="";
+  box.dataset.p.split(";").forEach(g=>{const [icon,n,c]=g.split(",");for(let i=0;i<+n;i++)html+='<svg class="'+c+'" aria-hidden="true"><use href="#'+icon+'"/></svg>'});
+  box.insertAdjacentHTML("afterbegin",html);
+  if(v)box.appendChild(v);
+ });
+ show();
+}
+</script>
+</body>
+</html>
